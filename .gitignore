@@ -25,4 +25,9 @@ package-lock.json
 # Misc
 _drafts
 assets/js/dist
+
+# Hidden system files
+*~
+.DS_Store
+Thumbs.db
 _sass/vendors
