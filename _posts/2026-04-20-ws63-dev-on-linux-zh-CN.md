@@ -7,6 +7,13 @@ tags: [中文, 嵌入式]
 lang: zh-CN
 ---
 
+<!--prettier-ignore-start-->
+
+> 更多内容待补充。欢迎在评论分享你的经验！
+{: .prompt-info }
+
+<!--prettier-ignore-end-->
+
 ## 为什么你应该在 Linux 系统里开发 WS63
 
 - 海思官方没有给出 Linux 环境的任何配置说明，显得 Linux 下的开发者很具有叛逆精神；
@@ -18,7 +25,7 @@ lang: zh-CN
 确保系统安装了以下软件包：
 
 ```plaintext
-git python cmake ninja make gcc musl kconfig
+python cmake ninja make gcc musl kconfig
 ```
 
 确保默认的 Python 环境安装了以下库：
@@ -63,7 +70,7 @@ export MAKEFLAGS="-j${THREADS_COUNT}"
 
 对于使用 Arch 系发行版的用户，也有 AUR 包可用：`yay -S ws63flash-git`
 
-烧录时需要记下开发板对应的 tty 设备文件 `/dev/ttyUSBx`：`find /dev | grep "ttyUSB"`，如果不确定哪个设备是开发板的话，可以分别在拔下/插上开发板时搜索一次，找出搜索结果中不同的那个即可。
+烧录时需要记下开发板对应的 tty 设备文件 `/dev/ttyUSBx`（x 通常是 0 或 1）：`find /dev | grep "ttyUSB"`，如果不确定哪个设备是开发板的话，可以分别在拔下/插上开发板时搜索一次，找出搜索结果中不同的那个即可。
 
 完整烧录（包含 Bootloader 等）：`sudo ws63flash -b921600 --flash /dev/ttyUSBx ./output/ws63/fwpkg/ws63-liteos-app/ws63-liteos-app_all.fwpkg`
 
@@ -71,7 +78,7 @@ export MAKEFLAGS="-j${THREADS_COUNT}"
 
 ## 串口调试
 
-Linux 下有通用的串口调试工具 minicom。安装 minicom 软件包，保持开发板与主机连接，运行：`sudo minicom -D /dev/ttyUSBx`（这里的设备文件名与烧录步骤中的那个设备文件名一致）。
+Linux 下有通用的串口调试工具 minicom。安装 minicom 软件包，保持开发板与主机连接，运行：`sudo minicom -D /dev/ttyUSBx`（这里的设备名与烧录步骤中的那个设备名一致）。
 
 按下键盘上的按键可以向开发板发送单个 ASCII 字符。如果要发送一串字符串的消息，可以将消息保存为文件后，按 Ctrl+A 再按 S 打开发送文件菜单。编码选择 `ascii`，之后在 TUI 中导航到待发送文件，或者直接输入文件路径即可。
 
