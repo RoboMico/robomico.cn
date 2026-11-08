@@ -6,7 +6,7 @@ permalink: /about
 
 ## Ref Sheet
 
-![the-real-ref-en.png](https://static.robomico.cn/brand/the-real-ref-en.png)
+![the-real-ref-en.png]({% include static-link.html path="/brand/the-real-ref-en.png" %})
 
 
 ## Self Intro

@@ -30,18 +30,18 @@ IDE 的正式中文名叫做“集成开发环境”。在很久以前，IDE 还
 1. 在电脑上打开右边的链接，转到官方下载页面：<https://royqh.net/redpandacpp/download/>
 
 2. 从“蓝奏云网盘”和“百度云网盘”两种下载方式中二选一，记住链接右边的分享码，然后点击对应的蓝色链接。输入对应的分享码后就能看到文件列表。
-   ![redpanda-download-link.png](https://static.robomico.cn/posts/speedrun-c-language/redpanda-download-link.png)
+   ![redpanda-download-link.png]({% include static-link.html path="/posts/speedrun-c-language/redpanda-download-link.png" %})
 
 3. 下载文件名带有 `MinGW64` 字样，且以 `.exe` 结尾的文件下载。
-   ![redpanda-download-file.png](https://static.robomico.cn/posts/speedrun-c-language/redpanda-download-file.png)
+   ![redpanda-download-file.png]({% include static-link.html path="/posts/speedrun-c-language/redpanda-download-file.png" %})
 
 4. 下载完成后运行，即可打开安装包。按照指引，一直点击“下一步”即可完成安装。
 
 5. 初次启动小熊猫 C++ 时，会弹出配置向导。可以在深色和浅色外观之中根据自己的喜好进行选择，**记得将默认语言切换成 C，然后点击右下角的确定**。
-   ![redpanda-setup.png](https://static.robomico.cn/posts/speedrun-c-language/redpanda-setup.png)
+   ![redpanda-setup.png]({% include static-link.html path="/posts/speedrun-c-language/redpanda-setup.png" %})
 
 6. 把小熊猫的编辑器想象成一个带有多标签页功能的记事本，可以对源代码文件进行打开、编辑、保存等操作。点击上排按钮中的三角形（或者按下键盘上的 F11）可以编译并运行正在编辑的源代码。
-   ![redpanda-gui.png](https://static.robomico.cn/posts/speedrun-c-language/redpanda-gui.png)
+   ![redpanda-gui.png]({% include static-link.html path="/posts/speedrun-c-language/redpanda-gui.png" %})
 
 ## 编写第一个程序
 
@@ -59,7 +59,7 @@ int main()
 
 可以看到弹出了一个黑底白字的窗口（由于笔者的电脑配置问题，实际看到的效果与图片中略有出入），第一行写着 “Hello World!”。这个黑底白字的窗口就是你创造的程序。切换到这个窗口，按下键盘上任意的按键可以关闭这个程序。当然也可以直接点击窗口右上角的按钮来关闭。
 
-![hello-world-window.png](https://static.robomico.cn/posts/speedrun-c-language/hello-world-window.png)
+![hello-world-window.png]({% include static-link.html path="/posts/speedrun-c-language/hello-world-window.png" %})
 
 你可以随意更改第 6 行双引号中的文本（甚至是输入中文），再次点击运行即可看到不一样的效果。
 

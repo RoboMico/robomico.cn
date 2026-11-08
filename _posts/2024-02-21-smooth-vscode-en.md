@@ -20,11 +20,11 @@ By the way, vanilla VSCode represents for bare-bone installation of VSCode witho
 
 Press `Ctrl+,` ~~(I'm not mean to disrespect macOS users sorry)~~ to open Settings page, and search "smooth". If your VSCode version is `1.86.2`, which is the same as mine, you can get 6 options (actually only 4 of them are useful). Here is my setting for reference:
 
-![vscode-smooth-settings-en.png](https://static.robomico.cn/posts/smooth-vscode/vscode-smooth-settings-en.png)
+![vscode-smooth-settings-en.png]({% include static-link.html path="/posts/smooth-vscode/vscode-smooth-settings-en.png" %})
 
 Here is the effects preview GIF:
 
-![vscode-smooth-settings-preview-en.gif](https://static.robomico.cn/posts/smooth-vscode/vscode-smooth-settings-preview-en.gif)
+![vscode-smooth-settings-preview-en.gif]({% include static-link.html path="/posts/smooth-vscode/vscode-smooth-settings-preview-en.gif" %})
 
 ## More Animations with Extensions
 
@@ -32,17 +32,17 @@ If you think this is not enough, there is an extension called "VSCode Animations
 
 It is a little tricky to install at the first time, though. First you have to click the "Change Install Method" button when the notification bubble appears, and choose "Apc Customize UI++", because the default option "Custom CSS and JS" seems to be broken:
 
-![vscode-animations-change-install-method.png](https://static.robomico.cn/posts/smooth-vscode/vscode-animations-change-install-method.png)
+![vscode-animations-change-install-method.png]({% include static-link.html path="/posts/smooth-vscode/vscode-animations-change-install-method.png" %})
 _Click the button on the right_
 
 Then click "Install Apc Customize UI++" in the next bubble. This will install another dependent extension that injects the animation code into the VSCode resources file:
 
-![vscode-animations-install-apc.png](https://static.robomico.cn/posts/smooth-vscode/vscode-animations-install-apc.png)
+![vscode-animations-install-apc.png]({% include static-link.html path="/posts/smooth-vscode/vscode-animations-install-apc.png" %})
 _Now click the button on the left_
 
 Then the window will reload once or twice. If you are on Windows, the installation is done! However if you are Linux user like me, you may encounter the file permission issue:
 
-![vscode-animations-error.png](https://static.robomico.cn/posts/smooth-vscode/vscode-animations-error.png)
+![vscode-animations-error.png]({% include static-link.html path="/posts/smooth-vscode/vscode-animations-error.png" %})
 
 Fixing is simple: turn on the read and write permission of VSCode resource folder for everyone (the folder path may vary depending on your Linux distro or the install method of VSCode):
 
@@ -79,4 +79,4 @@ The extension is fully configurable, so you can tinker around to find your favor
 
 Now enjoy your coding time with the brand new smooth VSCode!
 
-![vscode-animation-preview-en.gif](https://static.robomico.cn/posts/smooth-vscode/vscode-animation-preview-en.gif)
+![vscode-animation-preview-en.gif]({% include static-link.html path="/posts/smooth-vscode/vscode-animation-preview-en.gif" %})

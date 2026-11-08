@@ -17,11 +17,11 @@ Godot 4.5 introduced support for `linux-bionic` RID export, which enabled Native
 
 Since the *Grand Unification* and the introduction of the cross-platform capability of the .NET, every program developed on the .NET platform has depended on CoreCLR as its runtime, in the same way that `.jar` depends on Java Virtual Machine. Source code in .NET platform languages (C#, F#, Visual Basic) is first compiled into MSIL (Microsoft Intermediate Language), then packaged into Assemblies, and executed by CoreCLR using JIT(Just-In-Time) compilation.
 
-![dotnet-deployment-process-en.jpg](https://static.robomico.cn/posts/godot-nativeaot-on-android/dotnet-deployment-process-en.jpg)
+![dotnet-deployment-process-en.jpg]({% include static-link.html path="/posts/godot-nativeaot-on-android/dotnet-deployment-process-en.jpg" %})
 
 However, a brand new deployment model was introduced in .NET 7: NativeAOT. When enabled, MSIL is compiled directly into a native binary executable on the target platform, without the dependency on CoreCLR or .NET Runtime, which has the same nature as other programs developed in native compilation languages(C, C++, Rust, Go, assembly, etc.).
 
-![dotnet-nativeaot-deployment-process-en.jpg](https://static.robomico.cn/posts/godot-nativeaot-on-android/dotnet-nativeaot-deployment-process-en.jpg)
+![dotnet-nativeaot-deployment-process-en.jpg]({% include static-link.html path="/posts/godot-nativeaot-on-android/dotnet-nativeaot-deployment-process-en.jpg" %})
 
 The benefits of NativeAOT are obvious: it eliminates both dependence on CoreCLR and JIT performance overhead, resulting in applications that consume less memory at runtime and start up faster. This is particularly beneficial for the performance of programs on mobile devices with limited hardware capabilities. In addition, NativeAOT can be used to develop native libraries that can be called by C/C++ programs or even JNI (Java Native Interface).
 
@@ -33,7 +33,7 @@ First, you need to use the `mono` build of the latest preview version of Godot 4
 
 Navigate to `Project > Export... > Your Android export preset`, turn on `Advanced Options`, scroll to the very bottom and check `Android Use Linux Bionic`. It is also suggested to enable Gradle build~~(because i always use it and have no idea whether embedded APK works)~~. Now the Godot project is well configured.
 
-![godot-config-en.jpg](https://static.robomico.cn/posts/godot-nativeaot-on-android/godot-config-en.jpg)
+![godot-config-en.jpg]({% include static-link.html path="/posts/godot-nativeaot-on-android/godot-config-en.jpg" %})
 
 ## Use Clang Cross-compiling Toolchain
 
@@ -41,7 +41,7 @@ Find out where your Android NDK is installed and navigate to this folder: `<Path
 
 Set the path of this folder as the **first entry** of the `PATH` environment variable. You can validate your config by running `clang --version` in the terminal. Make sure you see `Android` in the output.
 
-![clang-config-example.jpg](https://static.robomico.cn/posts/godot-nativeaot-on-android/clang-config-example.jpg)
+![clang-config-example.jpg]({% include static-link.html path="/posts/godot-nativeaot-on-android/clang-config-example.jpg" %})
 
 ## Configuration of the C# Project
 

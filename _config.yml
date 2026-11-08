@@ -144,6 +144,9 @@ assets:
     # only works if `assets.self_host.enabled` is 'true'
     env: # [development | production]
 
+# The base URL of the static asset host, used by the `static-link.html` include.
+static_base_url: https://static.robomico.cn
+
 pwa:
   enabled: true # The option for PWA feature (installable)
   cache:

@@ -13,3 +13,8 @@
 ';
 
 /* append your custom style below */
+
+:root {
+  /* Homepage banner background on the static asset host, configured by `static_base_url`. */
+  --home-banner-bg-image: url('{{ site.static_base_url }}/homepage-bg.png');
+}

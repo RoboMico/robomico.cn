@@ -1,6 +1,5 @@
 #home-banner {
-  background-image: url(/assets/img/overlay.png),
-    url(https://static.robomico.cn/homepage-bg.png);
+  background-image: url(/assets/img/overlay.png), var(--home-banner-bg-image);
   line-height: 1.75;
   #banner-content {
     color: white;

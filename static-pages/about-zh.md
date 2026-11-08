@@ -7,7 +7,7 @@ permalink: /zh-CN/about
 
 ## 资料卡
 
-![the-real-ref-zh.png](https://static.robomico.cn/brand/the-real-ref-zh.png)
+![the-real-ref-zh.png]({% include static-link.html path="/brand/the-real-ref-zh.png" %})
 
 ## 个人简介
 

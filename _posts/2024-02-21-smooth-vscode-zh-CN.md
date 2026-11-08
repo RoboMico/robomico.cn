@@ -18,11 +18,11 @@ lang: zh-CN
 
 按下 `Ctrl+,` ~~（macOS 用户怎么你了）~~ 打开设置页面，搜索“smooth”就能找到动画效果选项。如果你的 VSCode 版本和我一样是 `1.86.2` 的话，应该能看到 5 个选项（其实只有 4 个是有用的）。这里是我的个人配置：
 
-![vscode-smooth-settings-zh.png](https://static.robomico.cn/posts/smooth-vscode/vscode-smooth-settings-zh.png)
+![vscode-smooth-settings-zh.png]({% include static-link.html path="/posts/smooth-vscode/vscode-smooth-settings-zh.png" %})
 
 以下是效果预览动图 ~~（懒得再录一边我就直接用英文版了）~~：
 
-![vscode-smooth-settings-preview-en.gif](https://static.robomico.cn/posts/smooth-vscode/vscode-smooth-settings-preview-en.gif)
+![vscode-smooth-settings-preview-en.gif]({% include static-link.html path="/posts/smooth-vscode/vscode-smooth-settings-preview-en.gif" %})
 
 ## 通过扩展实现更多动画效果
 
@@ -30,17 +30,17 @@ lang: zh-CN
 
 但是这款插件第一次配置会有一点点麻烦。首先点击通知泡泡上的“Change Install Method”按钮，然后把安装方式修改成“Apc Customize UI++”，因为默认的“Custom CSS and JS”有些问题：
 
-![vscode-animations-change-install-method.png](https://static.robomico.cn/posts/smooth-vscode/vscode-animations-change-install-method.png)
+![vscode-animations-change-install-method.png]({% include static-link.html path="/posts/smooth-vscode/vscode-animations-change-install-method.png" %})
 _点右边的按钮_
 
 然后在下一个通知泡泡中点“Install Apc Customize UI++”。这一操作会安装一个额外的依赖插件，负责把动画效果的代码注入到 VSCode 的资源文件中：
 
-![vscode-animations-install-apc.png](https://static.robomico.cn/posts/smooth-vscode/vscode-animations-install-apc.png)
+![vscode-animations-install-apc.png]({% include static-link.html path="/posts/smooth-vscode/vscode-animations-install-apc.png" %})
 _点左边的按钮_
 
 之后窗口会重新加载一两次。如果你是 Windows 用户，恭喜你已经配置完成了！但是如果你是像我一样的 Linux 用户的话，可能会遇到下面这种文件权限问题：
 
-![vscode-animations-error.png](https://static.robomico.cn/posts/smooth-vscode/vscode-animations-error.png)
+![vscode-animations-error.png]({% include static-link.html path="/posts/smooth-vscode/vscode-animations-error.png" %})
 
 修复非常简单：打开 VSCode 资源文件的读写权限（资源文件目录可能会因 Linux 发行版和 VSCode 安装方式而异）：
 
@@ -77,4 +77,4 @@ sudo chmod o-w /opt/visual-studio-code/resources -R
 
 **德芙 Code，启动！**
 
-![vscode-animation-preview-en.gif](https://static.robomico.cn/posts/smooth-vscode/vscode-animation-preview-en.gif)
+![vscode-animation-preview-en.gif]({% include static-link.html path="/posts/smooth-vscode/vscode-animation-preview-en.gif" %})

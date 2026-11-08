@@ -1,0 +1,19 @@
+{%- comment -%}
+  Generate the absolute URL of a resource hosted on the static asset host.
+
+  The host is configured by `static_base_url` in `_config.yml`.
+
+  Arguments:
+    path - required, path of the resource on the static host, e.g. `/brand/logo.png`
+
+  Return:
+    absolute URL of the static resource
+
+  Note: this file must not end with a newline, because the output is embedded
+  into Markdown link destinations, where a trailing newline would break parsing.
+{%- endcomment -%}
+{%- assign path = include.path | default: '' -%}
+{%- unless path == '' or path contains '://' -%}
+  {%- assign path = path | prepend: '/' | replace: '//', '/' -%}
+{%- endunless -%}
+{{- site.static_base_url -}}{{- path -}}

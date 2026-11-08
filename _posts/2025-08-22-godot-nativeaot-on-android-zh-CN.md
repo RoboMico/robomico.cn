@@ -17,11 +17,11 @@ Godot 4.5 加入了 `linux-bionic` RID 导出支持，这意味着使用 C# 语�
 
 自从 .NET 大一统并实现跨平台后，所有通过 .NET 平台开发的软件都依赖于 CoreCLR 作为运行时（类似于 `.jar` 和 Java Virtual Machine 的关系）。使用 .NET 平台语言（C#，F#，Visual Basic）编写的软件会先将源代码编译成 IL 中间语言，再打包成 Assembly，运行的时候由 CoreCLR 对 IL 进行 JIT（Just In Time，即时编译）运行。
 
-![dotnet-deployment-process-zh.jpg](https://static.robomico.cn/posts/godot-nativeaot-on-android/dotnet-deployment-process-zh.jpg)
+![dotnet-deployment-process-zh.jpg]({% include static-link.html path="/posts/godot-nativeaot-on-android/dotnet-deployment-process-zh.jpg" %})
 
 但是从 .NET 7 开始，一种新的部署流程出现了——NativeAOT。在 NativeAOT 流程里，IL 中间语言被直接编译成目标平台上的机器码，得到一个不依赖于 CoreCLR 或 .NET Runtime 的原生二进制程序。这个二进制程序和用其他原生编译语言开发的程序（C，C++，Rust，Go）~~（还有手搓汇编）~~本质上是完全一样的。
 
-![dotnet-nativeaot-deployment-process-zh.jpg](https://static.robomico.cn/posts/godot-nativeaot-on-android/dotnet-nativeaot-deployment-process-zh.jpg)
+![dotnet-nativeaot-deployment-process-zh.jpg]({% include static-link.html path="/posts/godot-nativeaot-on-android/dotnet-nativeaot-deployment-process-zh.jpg" %})
 
 NativeAOT 的好处显而易见：去掉了对 CoreCLR 的依赖和 JIT 的性能损耗，构建的应用在运行时占用的内存更小，且启动速度更快。尤其是在硬件能力有限的移动设备上，这对程序的性能表现是大有裨益的。此外 NativeAOT 还可以用于开发原生库，以便通过 C/C++ 程序甚至是 JNI（Java Native Interface）调用。
 
@@ -33,7 +33,7 @@ NativeAOT 的好处显而易见：去掉了对 CoreCLR 的依赖和 JIT 的性�
 
 在导出配置选项中，打开“高级选项”，把滚动条拉到最底部，启用 `Android Use Linux Bionic`。推荐顺便开启 Gradle 构建~~（因为我一直开着，不知道内嵌 APK 能不能用）~~。这样 Godot 项目的导出配置就完成了。
 
-![godot-config-zh.jpg](https://static.robomico.cn/posts/godot-nativeaot-on-android/godot-config-zh.jpg)
+![godot-config-zh.jpg]({% include static-link.html path="/posts/godot-nativeaot-on-android/godot-config-zh.jpg" %})
 
 ## 使用 Clang 交叉编译工具链
 
@@ -41,7 +41,7 @@ NativeAOT 的好处显而易见：去掉了对 CoreCLR 的依赖和 JIT 的性�
 
 把这个文件夹的位置设置为 `PATH` 环境变量的**第一条**。如果想检验是否设置正确，可以打开终端，运行 `clang --version`，确保输出的版本信息里有 `Android` 字样。
 
-![clang-config-example.jpg](https://static.robomico.cn/posts/godot-nativeaot-on-android/clang-config-example.jpg)
+![clang-config-example.jpg]({% include static-link.html path="/posts/godot-nativeaot-on-android/clang-config-example.jpg" %})
 
 ## C# 项目配置
 
