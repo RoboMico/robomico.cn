@@ -1,7 +1,7 @@
 ---
 lang: zh-CN
 layout: page
-title: 隐私方针
+title: 隐私政策
 permalink: /zh-CN/privacy-policy
 ---
 
@@ -15,6 +15,6 @@ permalink: /zh-CN/privacy-policy
 
 ## 关于第三方服务
 
-- [GoatCounter](https://www.goatcounter.com/) 提供浏览次数统计服务。GoatCounter 公共服务器会收集并储存您的 IP 属地、屏幕大小等信息，详见 [GoatCounter 隐私方针](https://www.goatcounter.com/help/privacy)。
-- [Cloudflare](https://www.cloudflare.com/) 为域名 `robomico.cn` 提供 DNS 解析服务，为本站提供 Pages 托管服务，为静态资源提供 R2 托管服务。Cloudflare 会收集并储存您在浏览时产生的流量数据信息（IP 属地、流量大小、请求次数等），详见 [Cloudflare 隐私方针](https://www.cloudflare.com/privacypolicy/)。
+- [GoatCounter](https://www.goatcounter.com/) 提供浏览次数统计服务。GoatCounter 公共服务器会收集并储存您的 IP 属地、屏幕大小等信息，详见 [GoatCounter 隐私政策](https://www.goatcounter.com/help/privacy)。
+- [Cloudflare](https://www.cloudflare.com/) 为域名 `robomico.cn` 提供 DNS 解析服务，为本站提供 Pages 托管服务，为静态资源提供 R2 托管服务。Cloudflare 会收集并储存您在浏览时产生的流量数据信息（IP 属地、流量大小、请求次数等），详见 [Cloudflare 隐私政策](https://www.cloudflare.com/privacypolicy/)。
 - 评论功能由 [Giscus](https://giscus.app/) 提供。Giscus 本身不提供在线服务，您在发表评论时登录的 GitHub 帐号会话信息仅保存在浏览器本地。您发表的评论内容将托管在 [本站 GitHub 仓库的讨论区](https://github.com/RoboMico/robomico.cn/discussions)。

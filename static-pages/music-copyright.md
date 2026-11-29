@@ -10,7 +10,7 @@ permalink: /music-copyright
 **Anything.** As long as you do not break the law or harm others. This includes but is not limited to:
 
 - Downloading it to your phone or MP3 player and putting it on repeat;
-- Uploading it to other streaming platforms;
+- Uploading it to other streaming platforms (as long as when agreeing to the relevant terms of service of those streaming platforms, you do not violate any of the other conditions set forth on this page);
 - Using it in videos or livestreams;
 - Including it in free, non-commercial rhythm games for everyone to play;
 - Including it in a commercial rhythm game and selling it as part of a single track or track pack;
