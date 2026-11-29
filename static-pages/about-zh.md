@@ -14,11 +14,12 @@ permalink: /zh-CN/about
 - Robo 是 "Robot" 的缩写，Mico 才是名字
 - 生日：`11/19`
 - 电脑迷
-- B 站 UP 主/YouTuber，音乐制作人（艺名 memset(0x3f)）
+- B 站 UP 主，音乐制作人（艺名 memset(0x3f)）
 - 喜欢的颜色：<font color="#11acdf">蓝（#11acdf）</font>、<font color="#f98d17">橙（#f98d17）</font>
-- 喜欢的游戏：Minecraft，各种音游（Phigros，Arcaea，osu!mania）
+- 喜欢的游戏：Minecraft，各种音游（Phigros，范式：起源，osu!mania）
+- i use arch btw
 
-## 背景故事
+## OC背景故事
 
 *制作中*
 
@@ -27,7 +28,7 @@ permalink: /zh-CN/about
 - [DUT](https://www.dlut.edu.cn/)本科在读（软件工程专业）
 - 江西人
 - 中文母语人士，会一点点英语
-- 程序设计竞赛（XCPC）选手
+- 退役程序设计竞赛（OI/XCPC）选手
 
 ## 联系方式
 

@@ -14,11 +14,12 @@ permalink: /about
 - _Robo_ is the abbreviation for "Robot", _Mico_ is the name
 - Birthday: `11/19`
 - Computer nerd
-- YouTuber/Video Uploader on Bilibili, music producer (artist name is _memset(0x3f)_)
+- Video Uploader on Bilibili, music producer (artist name is _memset(0x3f)_)
 - Fav color: <font color="#11acdf">Blue (#11acdf)</font>, <font color="#f98d17">Orange (#f98d17)</font>
-- Fav games: Minecraft, All kinds of rhythm games (Phigros, Arcaea, osu!mania, etc.)
+- Fav games: Minecraft, All kinds of rhythm games (Phigros, Paradigm: Reboot, osu!mania, etc.)
+- i use arch btw
 
-## Background Story
+## Background Story of OC
 
 *WIP*
 
@@ -27,7 +28,7 @@ permalink: /about
 - Undergraduate [@DUT](https://www.dlut.edu.cn/), majoring Software Engineering
 - Hometown is in Jiangxi, China
 - Natively speaking Chinese, English is ok for simple conversations
-- Competitive Programming (CP) player
+- Retired competitive programming (CP) player
 
 ## Contacts
 
