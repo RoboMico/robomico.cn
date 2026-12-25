@@ -36,3 +36,6 @@ resources:
   cover-png:
     license: arr
     fliename: "cover.png"
+  cover-svg:
+    license: arr
+    fliename: "cover.svg"
