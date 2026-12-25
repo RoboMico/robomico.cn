@@ -1,0 +1,21 @@
+name:
+  en: "Disk Pand0ra"
+  zh-CN: "Disk Pand0ra"
+type: single
+background: "https://static.robomico.cn/music/disk-pand0ra/cover.png"
+release_date: 2023-05-27
+links:
+  bilibili: "https://www.bilibili.com/video/BV1Zh4y1x7kP"
+  bandcamp: "https://memset0x3f.bandcamp.com/track/disk-pand0ra"
+  youtube: "https://www.youtube.com/watch?v=74tY40t9QMA"
+  ncm: "https://music.163.com/song?id=2156825063"
+resources:
+  track-mp3:
+    license: cc-by-4.0
+    fliename: "disk-pand0ra.mp3"
+  cover-png:
+    license: cc-by-4.0
+    fliename: "cover.png"
+  cover-xcf:
+    license: cc-by-4.0
+    fliename: "cover.xcf"

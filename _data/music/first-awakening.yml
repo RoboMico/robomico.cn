@@ -1,0 +1,21 @@
+name:
+  en: "First Awakening"
+  zh-CN: "First Awakening"
+type: single
+background: "https://static.robomico.cn/music/first-awakening/cover.png"
+release_date: 2024-01-01
+links:
+  bilibili: "https://www.bilibili.com/video/BV1XC4y1N7Ab"
+  bandcamp: "https://memset0x3f.bandcamp.com/track/first-awakening"
+  youtube: "https://www.youtube.com/watch?v=lv97o2m_0i4"
+  ncm: "https://music.163.com/song?id=2156828321"
+resources:
+  track-mp3:
+    license: cc-by-4.0
+    fliename: "first-awakening.mp3"
+  cover-png:
+    license: arr
+    fliename: "cover.png"
+  cover-svg:
+    license: arr
+    fliename: "cover.svg"

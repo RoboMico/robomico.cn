@@ -34,7 +34,11 @@ layout: compress
       {% if page.banner %}
         {% assign banner = page.banner %}
       {% endif %}
-      {% include banners/{{ banner }}.html %}
+      {% if page.banner_bg %}
+        {% include banners/{{ banner }}.html bg=page.banner_bg %}
+      {% else %}
+        {% include banners/{{ banner }}.html %}
+      {% endif %}
     {% endunless %}
 
     {% if layout.fullscreen %}

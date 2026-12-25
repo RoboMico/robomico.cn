@@ -1,0 +1,112 @@
+name:
+  en: "Storage Space"
+  zh-CN: "Storage Space 存储空间"
+type: album
+background: "https://static.robomico.cn/music/storage-space/cover.png"
+release_date: 2023-01-17
+links:
+  bilibili: "https://space.bilibili.com/40201225/lists/1001081"
+  youtube: "https://www.youtube.com/playlist?list=PL9U-6UAAPiX4qx2fJ7iox2zIosbBvSmCO"
+  ncm: "https://music.163.com/#/djradio?id=985000708"
+entries:
+  disk-v:
+    name:
+      en: "Disk V"
+      zh-CN: "Disk V"
+    release_date: 2023-01-13
+    resources:
+      track-mp3:
+        license: cc-by-4.0
+        filename: "disk-v.mp3"
+    links:
+      bilibili: "https://www.bilibili.com/video/BV1q84y1a7Lf"
+      youtube: "https://www.youtube.com/watch?v=RWszjMyNJpk"
+      ncm: "https://music.163.com/program?id=2516700356"
+  disk-m:
+    name:
+      en: "Disk M (2023 Edit)"
+      zh-CN: "Disk M (2023 Edit)"
+    release_date: 2023-01-14
+    resources:
+      track-mp3:
+        license: cc-by-4.0
+        filename: "disk-m.mp3"
+    links:
+      bilibili: "https://www.bilibili.com/video/BV1Pe4y1G747"
+      youtube: "https://www.youtube.com/watch?v=uH01M1AFWCM"
+      ncm: "https://music.163.com/program?id=2516704353"
+  dysprosium:
+    name:
+      en: "Dysprosium"
+      zh-CN: "Dysprosium"
+    release_date: 2023-01-14
+    resources:
+      track-mp3:
+        license: cc-by-4.0
+        filename: "dysprosium.mp3"
+    links:
+      bilibili: "https://www.bilibili.com/video/BV1fx4y1G7BL"
+      youtube: "https://www.youtube.com/watch?v=uaQqfWXy05A"
+      ncm: "https://music.163.com/program?id=2516742323"
+  informatics:
+    name:
+      en: "Informatics"
+      zh-CN: "Informatics"
+    release_date: 2023-01-15
+    resources:
+      track-mp3:
+        license: cc-by-4.0
+        filename: "informatics.mp3"
+    links:
+      bilibili: "https://www.bilibili.com/video/BV1Dv4y1v7mp"
+      youtube: "https://www.youtube.com/watch?v=7SB8duCzvyU"
+      ncm: "https://music.163.com/program?id=2516684339"
+  blockmania:
+    name:
+      en: "Blockmania"
+      zh-CN: "Blockmania"
+    release_date: 2023-01-15
+    resources:
+      track-mp3:
+        license: cc-by-4.0
+        filename: "blockmania.mp3"
+    links:
+      bilibili: "https://www.bilibili.com/video/BV1B8411P7sU"
+      youtube: "https://www.youtube.com/watch?v=I3bdNcf37Eg"
+      ncm: "https://music.163.com/program?id=2516692365"
+  dungeon-drama-remix:
+    name:
+      en: "Dungeon Drama!! (M.C.D. Remix)"
+      zh-CN: "Dungeon Drama!! (M.C.D. Remix)"
+    release_date: 2023-01-16
+    resources:
+      track-mp3:
+        license: arr
+        filename: "dungeon-drama-remix.mp3"
+    links:
+      bilibili: "https://www.bilibili.com/video/BV1Qx4y1G7yU"
+      youtube: "https://www.youtube.com/watch?v=9SxpTzbI6wE"
+      ncm: "https://music.163.com/program?id=2516739357"
+  starflow:
+    name:
+      en: "Starflow"
+      zh-CN: "Starflow"
+    release_date: 2023-01-16
+    resources:
+      track-mp3:
+        license: cc-by-4.0
+        filename: "starflow.mp3"
+    links:
+      bilibili: "https://www.bilibili.com/video/BV1Kx4y1V71K"
+      youtube: "https://www.youtube.com/watch?v=0HaEYTuVwl4"
+      ncm: "https://music.163.com/program?id=2516739358"
+resources:
+  album:
+    license: mixed
+    fliename: "storage-space.zip"
+  project-pack:
+    license: cc-by-4.0
+    fliename: "storage-space-project-pack.zip"
+  cover-png:
+    license: cc-by-4.0
+    fliename: "cover.png"

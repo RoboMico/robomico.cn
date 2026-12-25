@@ -1,0 +1,133 @@
+---
+layout: page
+refactor: true
+no-content-class: true
+---
+
+{% include lang.html %}
+{% assign music = site.data.locales[lang].music %}
+{% assign project = page.project %}
+{% assign df_strftime = site.data.locales[lang].df.post.strftime | default: '%Y-%m-%d' %}
+{% assign ec_label = music.entry_count.other %}
+{% if project.entry_count == 1 %}
+  {% assign ec_label = music.entry_count.one %}
+{% endif %}
+
+<div id="music-project" class="music-project">
+  <div class="music-project-toolbar">
+    <a class="music-back-link" href="{{ page.discography_url | relative_url }}">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+      <span>{{ music.back_to_discography }}</span>
+    </a>
+  </div>
+
+  <div class="music-project-overview">
+    <div class="music-project-meta">
+      {% assign type_label = music.type[project.type] %}
+      {% if type_label %}
+        <span class="music-type-badge">{{ type_label }}</span>
+      {% endif %}
+      <span class="music-meta-item">
+        <i class="far fa-calendar fa-fw" aria-hidden="true"></i>
+        {{ music.release_date }}:
+        {% if project.release_date %}
+          <time datetime="{{ project.release_date }}">
+            {{ project.release_date | date: df_strftime }}
+          </time>
+        {% else %}
+          --
+        {% endif %}
+      </span>
+      {% if project.entry_count > 0 %}
+        <span class="music-meta-item">
+          <i class="fa-solid fa-music fa-fw" aria-hidden="true"></i>
+          {{ project.entry_count }} {{ ec_label }}
+        </span>
+      {% endif %}
+    </div>
+
+    {% if project.links.size > 0 %}
+      <div class="music-project-links">
+        <h2 class="music-subheading">{{ music.links }}</h2>
+        {% include music/link-buttons.html links=project.links lang=lang %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% assign custom_content = content | strip %}
+  {% if custom_content != '' %}
+    <div class="music-project-content content">{{ content }}</div>
+  {% endif %}
+
+  {% if project.entry_count > 0 %}
+    <section class="music-section music-entries-section">
+      <h2 class="music-section-title">
+        <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+        <span>{{ music.entries }}</span>
+        <span class="music-count">{{ project.entry_count }}</span>
+      </h2>
+
+      <div class="music-entry-list">
+        {% for entry in project.entries %}
+          {% assign entry_name = entry.name[lang] | default: entry.name.en | default: entry.id %}
+          <details class="music-entry">
+            <summary class="music-entry-summary">
+              <span class="music-entry-title">{{ entry_name }}</span>
+              <span class="music-entry-summary-meta">
+                {% if entry.release_date %}
+                  <time datetime="{{ entry.release_date }}">
+                    {{ entry.release_date | date: df_strftime }}
+                  </time>
+                {% endif %}
+              </span>
+              <i class="fa-solid fa-chevron-down music-entry-chevron" aria-hidden="true"></i>
+            </summary>
+
+            <div class="music-entry-body">
+              {% if entry.release_date %}
+                <div class="music-entry-date">
+                  <span class="music-subheading">{{ music.release_date }}:</span>
+                  <time datetime="{{ entry.release_date }}">
+                    {{ entry.release_date | date: df_strftime }}
+                  </time>
+                </div>
+              {% endif %}
+
+              {% if entry.links.size > 0 %}
+                <div class="music-entry-links">
+                  <div class="music-subheading">{{ music.links }}</div>
+                  {% include music/link-buttons.html links=entry.links lang=lang %}
+                </div>
+              {% endif %}
+
+              {% if entry.resources.size > 0 %}
+                <div class="music-entry-resources">
+                  <div class="music-subheading">{{ music.resources }}</div>
+                  {% include music/resource-buttons.html
+                    resources=entry.resources
+                    project_id=project.id
+                    lang=lang
+                  %}
+                </div>
+              {% endif %}
+            </div>
+          </details>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% if project.resources.size > 0 %}
+    <section class="music-section music-resources-section">
+      <h2 class="music-section-title">
+        <i class="fa-solid fa-download" aria-hidden="true"></i>
+        <span>{{ music.resources }}</span>
+      </h2>
+      {% include music/resource-buttons.html
+        resources=project.resources
+        project_id=project.id
+        lang=lang
+      %}
+    </section>
+  {% endif %}
+</div>

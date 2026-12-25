@@ -1,0 +1,41 @@
+name:
+  en: "Ohm's Law"
+  zh-CN: "Ohm's Law 欧姆定律"
+type: single
+background: "https://static.robomico.cn/music/ohms-law/cover.png"
+release_date: 2023-11-18
+links:
+  ncm: "https://music.163.com/#/album?id=196139308"
+  bandcamp: "https://memset0x3f.bandcamp.com/track/ohms-law"
+entries:
+  og:
+    name:
+      en: "Original Mix"
+      zh-CN: "初版"
+    release_date: 2023-11-18
+    resources:
+      track-mp3:
+        license: cc-by-4.0
+        filename: "ohms-law.mp3"
+    links:
+      bilibili: "https://www.bilibili.com/video/BV1tN4y1S7rS"
+      youtube: "https://www.youtube.com/watch?v=NTkNb1UR9A0"
+  2nd-mix:
+    name:
+      en: "2024 Edit."
+      zh-CN: "2024 Edit."
+    release_date: 2024-04-13
+    resources:
+      track-mp3:
+        license: cc-by-4.0
+        filename: "ohms-law-2024-edit.mp3"
+    links:
+      bilibili: "https://www.bilibili.com/video/BV1Np421R7CZ"
+      youtube: "https://www.youtube.com/watch?v=FcxTxFvQKc4"
+resources:
+  cover-png:
+    license: cc-by-4.0
+    fliename: "cover.png"
+  cover-xcf:
+    license: cc-by-4.0
+    fliename: "cover.xcf"

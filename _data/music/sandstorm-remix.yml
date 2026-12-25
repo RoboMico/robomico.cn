@@ -1,0 +1,19 @@
+name:
+  en: "Sandstorm (0x3f Bootleg)"
+  zh-CN: "Sandstorm (0x3f Bootleg)"
+type: single
+background: "https://static.robomico.cn/music/sandstorm-remix/cover.png"
+release_date: 2023-09-29
+links:
+  bilibili: "https://www.bilibili.com/video/BV1pp4y1c7u6"
+  youtube: "https://www.youtube.com/watch?v=YAIOlj6Quhs"
+resources:
+  track-mp3:
+    license: bootleg
+    fliename: "sandstorm-remix.mp3"
+  cover-png:
+    license: cc-by-4.0
+    fliename: "cover.png"
+  cover-xcf:
+    license: cc-by-4.0
+    fliename: "cover.xcf"

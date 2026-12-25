@@ -172,6 +172,10 @@ pagination:
     before: 2
     after: 2
 
+# Pagination of the discography (music projects catalog) pages
+music:
+  per_page: 10
+
 # The base URL of your site
 baseurl: ""
 

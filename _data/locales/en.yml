@@ -10,6 +10,47 @@ memset:
   link-ncm: "Netease Cloud Music"
   discography: 'Discography'
   copyright: 'Copyright Notice'
+
+music:
+  release_date: 'Release Date'
+  entries: 'Entries'
+  links: 'Links'
+  resources: 'Resources'
+  entry_count:
+    one: 'entry'
+    other: 'entries'
+  project_count:
+    one: 'project'
+    other: 'projects'
+  type:
+    single: 'Single'
+    album: 'Album'
+  license:
+    cc-by-4.0: 'CC BY 4.0'
+    arr: 'All Rights Reserved'
+    bootleg: 'Unlicensed Adaptation'
+    mixed: 'Mixed License'
+  license_desc:
+    cc-by-4.0: 'Free to use, share, and adapt with attribution.'
+    arr: 'All rights reserved. Do not reuse without permission from the original author.'
+    bootleg: 'Adaptation made without the original author''s authorization. For sharing only; do not redistribute or use commercially. If you are the original rights holder, you may request its removal.'
+    mixed: 'The various parts of this file are licensed under different agreements. For details, please refer to the relevant documentation or the entry details on this page.'
+  resource_labels:
+    track-mp3: 'Track file (MP3)'
+    track-ogg: 'Track file (OGG)'
+    cover-png: 'Cover art (PNG)'
+    cover-elem-svg: 'Cover art design element (SVG)'
+    cover-xcf: 'Cover art project (XCF)'
+    cover-svg: 'Cover art project (SVG)'
+    album: 'Full album'
+    project-pack: 'Project pack'
+    other: 'Resource'
+  back_to_discography: 'Back to Discography'
+  empty: 'No music projects have been published yet.'
+  unknown_year: 'Undated'
+  page: 'Page'
+  previous_page: 'Previous page'
+  next_page: 'Next page'
 # ----- Commons label -----
 
 spoiler-summary: "Click to Unfold"

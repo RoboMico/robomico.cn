@@ -1,0 +1,21 @@
+name:
+  en: "Everett's Law"
+  zh-CN: "Everett's Law 艾弗雷特定律"
+type: single
+background: "https://static.robomico.cn/music/everetts-law/cover.png"
+release_date: 2024-08-18
+links:
+  bilibili: "https://www.bilibili.com/video/BV1TW42197Mr"
+  bandcamp: "https://memset0x3f.bandcamp.com/track/everetts-law"
+  youtube: "https://www.youtube.com/watch?v=7ozMI39U-0Y"
+  ncm: "https://music.163.com/song?id=2629604281"
+resources:
+  track-mp3:
+    license: cc-by-4.0
+    fliename: "everetts-law.mp3"
+  cover-png:
+    license: cc-by-4.0
+    fliename: "cover.png"
+  cover-svg:
+    license: cc-by-4.0
+    fliename: "cover.svg"

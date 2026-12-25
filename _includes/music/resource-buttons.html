@@ -1,0 +1,31 @@
+{% assign _lang = include.lang | default: page.lang | default: site.lang %}
+{% assign music = site.data.locales[_lang].music %}
+
+{% if include.resources.size > 0 %}
+  <div class="music-resource-list">
+    {% for resource in include.resources %}
+      {% assign filename = resource.filename | default: resource.id %}
+      {% capture resource_path %}/music/{{ include.project_id }}/{{ filename }}{% endcapture %}
+      {% capture download_url %}{% include static-link.html path=resource_path %}{% endcapture %}
+      {% assign download_url = download_url | strip %}
+      {% assign license_key = resource.license | default: 'arr' %}
+      {% assign license_label = music.license[license_key] | default: license_key %}
+      {% assign license_desc = music.license_desc[license_key] | default: license_label %}
+      {% assign license_class = license_key | replace: '.', '-' %}
+
+      {% assign display_label = music.resource_labels[resource.id] | default: music.resource_labels.other | default: resource.id %}
+
+      <a
+        class="music-btn music-btn-download"
+        href="{{ download_url }}"
+        download
+        title="{{ license_desc }}"
+        data-bs-toggle="tooltip"
+        data-bs-placement="top">
+        <i class="fa-solid fa-download" aria-hidden="true"></i>
+        <span class="music-btn-label">{{ display_label }}</span>
+        <span class="music-license music-license-{{ license_class }}">{{ license_label }}</span>
+      </a>
+    {% endfor %}
+  </div>
+{% endif %}

@@ -1,0 +1,21 @@
+name:
+  en: "Starflowing"
+  zh-CN: "Starflowing 星流"
+type: single
+background: "https://static.robomico.cn/music/starflowing/cover.png"
+release_date: 2025-10-11
+links:
+  bilibili: "https://www.bilibili.com/video/BV12D4FzaEa1"
+  bandcamp: "https://memset0x3f.bandcamp.com/track/starflowing"
+  youtube: "https://www.youtube.com/watch?v=0-lyAqWTigs"
+  ncm: "https://music.163.com/song?id=2754465322"
+resources:
+  track-ogg:
+    license: cc-by-4.0
+    fliename: "starflowing.ogg"
+  cover-png:
+    license: cc-by-4.0
+    fliename: "cover.png"
+  cover-svg:
+    license: cc-by-4.0
+    fliename: "cover.svg"

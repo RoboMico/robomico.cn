@@ -1,0 +1,24 @@
+name:
+  en: "Melee Droid Tier 2"
+  zh-CN: "Melee Droid Tier 2"
+type: single
+background: "https://static.robomico.cn/music/md-t2/cover.png"
+release_date: 2024-05-11
+links:
+  bilibili: "https://www.bilibili.com/video/BV1Nw4m1Q7rp"
+  bandcamp: "https://memset0x3f.bandcamp.com/track/melee-droid-tier-2"
+  youtube: "https://www.youtube.com/watch?v=-JHZ2-YVvnc"
+  ncm: "https://music.163.com/song?id=2156304577"
+resources:
+  track-mp3:
+    license: cc-by-4.0
+    fliename: "md-t2.mp3"
+  cover-png:
+    license: arr
+    fliename: "cover.png"
+  cover-elem-svg:
+    license: cc-by-4.0
+    fliename: "cover-elem.svg"
+  cover-xcf:
+    license: arr
+    fliename: "cover.xcf"

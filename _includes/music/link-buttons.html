@@ -1,0 +1,32 @@
+{% assign _lang = include.lang | default: page.lang | default: site.lang %}
+{% assign music = site.data.locales[_lang].music %}
+
+{% if include.links.size > 0 %}
+  <div class="music-actions">
+    {% for link in include.links %}
+      {% assign key = link.key %}
+      {% assign label = site.data.locales[_lang].contacts[key] | default: key %}
+      {% case key %}
+        {% when 'ncm' %}
+          {% assign icon = 'fa-solid fa-compact-disc' %}
+        {% when 'bandcamp' %}
+          {% assign icon = 'fa-brands fa-bandcamp' %}
+        {% when 'bilibili' %}
+          {% assign icon = 'fa-brands fa-bilibili' %}
+        {% when 'youtube' %}
+          {% assign icon = 'fa-brands fa-youtube' %}
+        {% else %}
+          {% assign icon = 'fa-solid fa-link' %}
+      {% endcase %}
+      <a
+        class="music-btn music-btn-link music-btn-{{ key }}"
+        href="{{ link.url }}"
+        target="_blank"
+        rel="noopener noreferrer">
+        <i class="{{ icon }}" aria-hidden="true"></i>
+        <span class="music-btn-label">{{ label }}</span>
+        <i class="fa-solid fa-arrow-up-right-from-square music-btn-tail" aria-hidden="true"></i>
+      </a>
+    {% endfor %}
+  </div>
+{% endif %}

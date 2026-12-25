@@ -1,7 +1,11 @@
-{% if include.bg %}
-  {% assign bgstyle = "url(/assets/img/overlay.png), {{ include.bg }}" %}
+{% assign bg = include.bg | default: '' | strip %}
+{% if bg != '' %}
+  {% unless bg contains '://' %}
+    {% assign bg = bg | relative_url %}
+  {% endunless %}
+  {% capture bgstyle %}url('{{ '/assets/img/banner-overlay.png' | relative_url }}'), url('{{ bg }}'){% endcapture %}
 {% else %}
-  {% assign bgstyle = "url(/assets/img/banner-bg-default.png)" %}
+  {% capture bgstyle %}url('{{ '/assets/img/banner-bg-default.png' | relative_url }}'){% endcapture %}
 {% endif %}
 
 <div id="regular-banner" class="banner" style="background-image: {{ bgstyle }}">
