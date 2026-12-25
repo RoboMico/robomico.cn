@@ -2,57 +2,73 @@
 layout: page
 refactor: true
 no-content-class: true
+no-banner: true
 ---
 
 {% include lang.html %}
 {% assign music = site.data.locales[lang].music %}
 {% assign project = page.project %}
+{% assign project_name = project.name[lang] | default: project.name.en | default: project.id %}
+{% assign cover_url = project.background %}
+{% unless cover_url contains '://' %}
+  {% assign cover_url = cover_url | relative_url %}
+{% endunless %}
 {% assign df_strftime = site.data.locales[lang].df.post.strftime | default: '%Y-%m-%d' %}
-{% assign ec_label = music.entry_count.other %}
-{% if project.entry_count == 1 %}
-  {% assign ec_label = music.entry_count.one %}
-{% endif %}
 
 <div id="music-project" class="music-project">
-  <div class="music-project-toolbar">
+  <header
+    class="music-project-hero"
+    style="--music-project-cover: url('{{ cover_url }}');">
     <a class="music-back-link" href="{{ page.discography_url | relative_url }}">
       <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
       <span>{{ music.back_to_discography }}</span>
     </a>
-  </div>
 
-  <div class="music-project-overview">
-    <div class="music-project-meta">
-      {% assign type_label = music.type[project.type] %}
-      {% if type_label %}
-        <span class="music-type-badge">{{ type_label }}</span>
-      {% endif %}
-      <span class="music-meta-item">
-        <i class="far fa-calendar fa-fw" aria-hidden="true"></i>
-        {{ music.release_date }}:
-        {% if project.release_date %}
-          <time datetime="{{ project.release_date }}">
-            {{ project.release_date | date: df_strftime }}
-          </time>
-        {% else %}
-          --
-        {% endif %}
-      </span>
-      {% if project.entry_count > 0 %}
-        <span class="music-meta-item">
-          <i class="fa-solid fa-music fa-fw" aria-hidden="true"></i>
-          {{ project.entry_count }} {{ ec_label }}
-        </span>
-      {% endif %}
-    </div>
-
-    {% if project.links.size > 0 %}
-      <div class="music-project-links">
-        <h2 class="music-subheading">{{ music.links }}</h2>
-        {% include music/link-buttons.html links=project.links lang=lang %}
+    <div class="music-project-hero-inner">
+      <div class="music-project-cover-stage">
+        <figure class="music-project-cover">
+          <img
+            src="{{ cover_url }}"
+            alt="{{ project_name }}"
+            width="1600"
+            height="1600"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high">
+        </figure>
       </div>
-    {% endif %}
-  </div>
+
+      <div class="music-project-info">
+        <h1 class="music-project-title">{{ project_name }}</h1>
+
+        {% assign type_label = music.type[project.type] %}
+        {% if type_label %}
+          <span class="music-type-badge">{{ type_label }}</span>
+        {% endif %}
+
+        <div class="music-project-meta">
+          <span class="music-meta-item">
+            <i class="far fa-calendar fa-fw" aria-hidden="true"></i>
+            <span>{{ music.release_date }}</span>
+            {% if project.release_date %}
+              <time datetime="{{ project.release_date }}">
+                {{ project.release_date | date: df_strftime }}
+              </time>
+            {% else %}
+              <span>--</span>
+            {% endif %}
+          </span>
+        </div>
+
+        {% if project.links.size > 0 %}
+          <div class="music-project-links">
+            <h2 class="music-subheading">{{ music.links }}</h2>
+            {% include music/link-buttons.html links=project.links lang=lang %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </header>
 
   {% assign custom_content = content | strip %}
   {% if custom_content != '' %}

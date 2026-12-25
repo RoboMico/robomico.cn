@@ -57,6 +57,10 @@ no-content-class: true
               <span class="music-project-card-body">
                 <span class="music-project-card-title">{{ pname }}</span>
                 <span class="music-project-card-meta">
+                  {% assign type_label = music.type[project.type] %}
+                  {% if type_label %}
+                    <span class="music-type-badge">{{ type_label }}</span>
+                  {% endif %}
                   <span class="music-meta-item">
                     <i class="far fa-calendar fa-fw" aria-hidden="true"></i>
                     {% if project.release_date %}
@@ -72,10 +76,6 @@ no-content-class: true
                       <i class="fa-solid fa-music fa-fw" aria-hidden="true"></i>
                       {{ project.entry_count }} {{ ec_label }}
                     </span>
-                  {% endif %}
-                  {% assign type_label = music.type[project.type] %}
-                  {% if type_label %}
-                    <span class="music-type-badge">{{ type_label }}</span>
                   {% endif %}
                 </span>
               </span>

@@ -271,7 +271,6 @@ module RoboMico
           # URL may have been cached before the generator assigns the permalink.
           page.instance_variable_set(:@url, nil)
           page.data['project'] = project
-          page.data['banner_bg'] = project['background']
           page.data['discography_url'] = RoboMico::MusicCatalog.base_path(locale)
         end
       end
