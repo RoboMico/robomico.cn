@@ -342,7 +342,7 @@ $sidebar-display: 'sidebar-display'; /* the attribute for sidebar display */
 } /* #sidebar */
 
 [#{$sidebar-display}] {
-  #main-wrapper, div.banner {
+  #main-wrapper, div.banner, #memset0x3f-page {
     @include bp.lt(bp.get(lg)) {
       filter: brightness(0.5);
     }

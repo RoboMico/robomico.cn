@@ -1,0 +1,128 @@
+---
+layout: default
+fullscreen: true
+no-banner: true
+---
+
+{% include lang.html %}
+
+<main id="memset0x3f-page" class="memset0x3f-page">
+  <div class="logo-wrapper">
+    <a
+      class="logo-link"
+      href="{{ '/memset-animation.html' | relative_url }}"
+      aria-label="memset-animation">
+      <svg viewBox="0 0 225 225" version="1.1" id="svg1">
+        <defs id="defs1" />
+        <g id="layer1" transform="translate(-12.5, -12.5)">
+          <path
+            class="stroke"
+            id="path1"
+            d="M 20,120 40,80 h 10 20 v 40 H 90 L 110,80 h 30 v 40 h 30 V 100 H 150 V 80 h 30 35 15" />
+          <path class="stroke" id="path2" d="m 50,80 v 40" />
+          <path class="stroke" id="path3" d="M 70,80 H 90.453434" />
+          <path class="stroke" id="path4" d="M 70,100 H 90" />
+          <path class="stroke" id="path5" d="m 120,80 v 40" />
+          <path class="stroke" id="path6" d="m 180,80 v 40 h 20" />
+          <path class="stroke" id="path7" d="m 180,100 h 20" />
+          <path class="stroke" id="path8" d="m 215,80 v 40" />
+          <path class="stroke" id="path9" d="m 30,130 -10,10 v 20 l 10,10" />
+          <path class="stroke" id="path10" d="m 40,130 v 40 H 60 V 130 H 40" />
+          <path class="stroke" id="path11" d="M 40,160 60,140" />
+          <path class="stroke" id="path12" d="m 70,150 20,20" />
+          <path class="stroke" id="path13" d="M 90,150 70,170" />
+          <path class="stroke" id="path14" d="m 100,130 h 20 v 40 H 100" />
+          <path class="stroke" id="path15" d="M 120,150 H 100" />
+          <path class="stroke" id="path16" d="m 150,130 h -20 v 40" />
+          <path class="stroke" id="path17" d="M 130,150 H 150" />
+          <path class="stroke" id="path18" d="m 160,130 10,10 v 20 l -10,10" />
+          <path class="cursor" id="path19" d="m 180,170 h 20 v -2.43688 H 180 Z" />
+        </g>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      /* Animation parameters: 1.2s cut-in, fade over 67% of the cut-in duration. */
+      var cutinDuration = 1.2;
+      var fadeRatio = 0.67;
+      var fadeDuration = (cutinDuration * fadeRatio).toFixed(2) + "s";
+      var paths = document.querySelectorAll("#memset0x3f-page svg .stroke");
+
+      paths.forEach(function (path) {
+        var length = path.getTotalLength();
+        path.style.transition = path.style.WebkitTransition = "none";
+        path.style.strokeDasharray = length + " " + length;
+        path.style.strokeDashoffset = length;
+        path.style.opacity = 1;
+        path.style.animation = "none";
+        path.getBoundingClientRect();
+        path.style.animation = fadeRatio > 0 ? "fadeIn " + fadeDuration : "none";
+        path.style.transition = path.style.WebkitTransition =
+          "stroke-dashoffset " + cutinDuration + "s cubic-bezier(0.87, 0, 0.13, 1)";
+        path.style.strokeDashoffset = "0";
+      });
+    })();
+  </script>
+
+  <p>{{ site.data.locales[lang].memset.slogan }}</p>
+
+  <div class="button-group">
+    <div class="button-subgroup">
+      <div class="fake-button button-discography">
+        <a href="{% include get-url-in-lang.html lang=lang url='/memset0x3f/discography' %}">
+          <i class="fa-solid fa-list-ul"></i>
+          <span class="button-label">{{ site.data.locales[lang].memset.discography }}</span>
+        </a>
+      </div>
+      <div class="fake-button button-copyright">
+        <a href="{% include get-url-in-lang.html lang=lang url='/music-copyright' %}">
+          <i class="fa-solid fa-copyright"></i>
+          <span class="button-label">{{ site.data.locales[lang].memset.copyright }}</span>
+        </a>
+      </div>
+    </div>
+
+    <hr class="button-divider" aria-hidden="true">
+
+    <div class="button-subgroup">
+      <div class="fake-button button-bili">
+        <a
+          href="https://space.bilibili.com/40201225/channel/collectiondetail?sid=1058210"
+          target="_blank"
+          rel="noopener noreferrer">
+          <i class="fa-brands fa-bilibili"></i>
+          <span class="button-label">{{ site.data.locales[lang].memset['link-bilibili'] }}</span>
+        </a>
+      </div>
+      <div class="fake-button button-yt">
+        <a
+          href="https://www.youtube.com/@memset_0x3f"
+          target="_blank"
+          rel="noopener noreferrer">
+          <i class="fa-brands fa-youtube"></i>
+          <span class="button-label">{{ site.data.locales[lang].memset['link-youtube'] }}</span>
+        </a>
+      </div>
+      <div class="fake-button button-bc">
+        <a
+          href="https://memset0x3f.bandcamp.com/"
+          target="_blank"
+          rel="noopener noreferrer">
+          <i class="fa-brands fa-bandcamp"></i>
+          <span class="button-label">{{ site.data.locales[lang].memset['link-bandcamp'] }}</span>
+        </a>
+      </div>
+      <div class="fake-button button-ncm">
+        <a
+          href="https://music.163.com/#/artist?id=61854940"
+          target="_blank"
+          rel="noopener noreferrer">
+          <i class="fa-solid fa-compact-disc"></i>
+          <span class="button-label">{{ site.data.locales[lang].memset['link-ncm'] }}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>

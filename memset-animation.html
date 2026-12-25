@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --cutin-duration: 6s;
+      --cutin-delay: 6s;
+      --blink-period: 3s;
+      --element-size: 80vmin;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #000000;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    svg {
+      display: block;
+      width: var(--element-size);
+      height: var(--element-size);
+      flex-shrink: 0;
+    }
+
+    @keyframes blink {
+      0% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10;
+      width: 300px;
+      max-width: 90vw;
+      padding: 24px 20px;
+      box-sizing: border-box;
+      background-color: rgba(30, 30, 30, 0.96);
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+      color: #eee;
+      overflow-y: auto;
+      visibility: hidden;
+      transform: translateX(100%);
+      transition: transform 0.3s ease, visibility 0s 0.3s;
+      backdrop-filter: blur(6px);
+    }
+
+    .sidebar.open {
+      visibility: visible;
+      transform: translateX(0);
+      transition: transform 0.3s ease, visibility 0s;
+    }
+
+    .sidebar-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #aaa;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .sidebar-close:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .sidebar h2 {
+      margin: 0 0 8px;
+      padding-right: 36px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .sidebar p.hint {
+      margin: 0 0 24px;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    .control {
+      margin-bottom: 22px;
+    }
+
+    .control label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .control label span {
+      color: #adadad;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .control input[type="range"] {
+      width: 100%;
+      accent-color: #f98d17;
+    }
+
+    .control input[type="number"] {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      accent-color: #f98d17;
+    }
+
+    .control input[type="number"]:focus {
+      outline: none;
+      border-color: #f98d17;
+    }
+
+    .sidebar button.replay {
+      width: 100%;
+      margin-bottom: 4px;
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      background: transparent;
+      color: #eee;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .sidebar button.replay:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .sidebar .key-hint {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    kbd {
+      display: inline-block;
+      min-width: 18px;
+      padding: 2px 5px;
+      border: 1px solid #666;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      background: #222;
+      color: #fff;
+      font-size: 12px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <svg
+    width="1920"
+    height="1080"
+    viewBox="0 0 225 225"
+    version="1.1"
+    id="svg1"
+    inkscape:version="1.3.2 (091e20e, 2023-11-25, custom)"
+    sodipodi:docname="memset-logo.svg"
+    inkscape:export-filename="memset-logo.png"
+    inkscape:export-xdpi="96"
+    inkscape:export-ydpi="96"
+    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+    xmlns="http://www.w3.org/2000/svg"
+    xmlns:svg="http://www.w3.org/2000/svg"
+  >
+    <defs id="defs1" />
+    <g inkscape:label="图层 1" inkscape:groupmode="layer" id="layer1" transform="translate(-12.5, -12.5)">
+      <path
+        style="
+          display: inline;
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="M 20,120 40,80 h 10 20 v 40 H 90 L 110,80 h 30 v 40 h 30 V 100 H 150 V 80 h 30 35 15"
+        id="path1"
+        class="stroke"
+        sodipodi:nodetypes="cccccccccccccccc"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="m 50,80 v 40"
+        class="stroke"
+        id="path2"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="M 70,80 H 90.453434"
+        class="stroke"
+        id="path3"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="M 70,100 H 90"
+        class="stroke"
+        id="path4"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="m 120,80 v 40"
+        class="stroke"
+        id="path5"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="m 180,80 v 40 h 20"
+        class="stroke"
+        id="path6"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="m 180,100 h 20"
+        class="stroke"
+        id="path7"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="m 215,80 v 40"
+        class="stroke"
+        id="path8"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="m 30,130 -10,10 v 20 l 10,10"
+        class="stroke"
+        id="path9"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="m 40,130 v 40 H 60 V 130 H 40"
+        class="stroke"
+        id="path10"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="M 40,160 60,140"
+        class="stroke"
+        id="path11"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="m 70,150 20,20"
+        class="stroke"
+        id="path12"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="M 90,150 70,170"
+        class="stroke"
+        id="path13"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="m 100,130 h 20 v 40 H 100"
+        class="stroke"
+        id="path14"
+      />
+      <path
+        style="
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="M 120,150 H 100"
+        class="stroke"
+        id="path15"
+      />
+      <path
+        style="
+          display: inline;
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="m 150,130 h -20 v 40"
+        class="stroke"
+        id="path16"
+      />
+      <path
+        style="
+          display: inline;
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="M 130,150 H 150"
+        class="stroke"
+        id="path17"
+      />
+      <path
+        style="
+          display: inline;
+          fill: none;
+          stroke: #ffffff;
+          stroke-width: 1.8;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+        "
+        d="m 160,130 10,10 v 20 l -10,10"
+        class="stroke"
+        id="path18"
+      />
+      <path
+        style="
+          display: inline;
+          fill: #ffffff;
+          fill-opacity: 1;
+          stroke: none;
+          stroke-width: 1.10827;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+          stroke-dasharray: none;
+          stroke-opacity: 1;
+          opacity: 0;
+          animation: blink var(--blink-period) infinite cubic-bezier(0.33, 1, 0.68, 1) var(--cutin-delay);
+        "
+        d="m 180,170 h 20 v -2.43688 H 180 Z"
+        id="path19"
+      />
+    </g>
+  </svg>
+  <aside id="sidebar" class="sidebar" aria-hidden="true">
+    <button type="button" id="close-sidebar" class="sidebar-close" aria-label="Close sidebar" title="Close">&times;</button>
+    <h2>Animation Control</h2>
+
+    <div class="control">
+      <label for="cutin-range">
+        <span>Cut-in duration</span>
+        <span id="cutin-value">1.8s</span>
+      </label>
+      <input type="range" id="cutin-range" min="0.5" max="15" step="0.1" value="1.8" />
+    </div>
+
+    <div class="control">
+      <label for="fade-range">
+        <span>Fade-in duration percentage</span>
+        <span id="fade-value">50%</span>
+      </label>
+      <input type="range" id="fade-range" min="0" max="1" step="0.01" value="0.5" />
+    </div>
+
+    <div class="control">
+      <label for="blink-input">
+        <span>Blinks per minute</span>
+        <span id="blink-value">75/min</span>
+      </label>
+      <input type="number" id="blink-input" min="6" max="300" step="1" value="75" inputmode="numeric" />
+    </div>
+
+    <div class="control">
+      <label for="size-range">
+        <span>Element height</span>
+        <span id="size-value">1080px</span>
+      </label>
+      <input type="range" id="size-range" min="100" max="1200" step="10" value="1080" />
+    </div>
+
+    <button type="button" id="replay-button" class="replay">Replay <kbd>P</kbd></button>
+
+    <p class="key-hint"><kbd>S</kbd> Toggle sidebar</p>
+  </aside>
+  <script>
+    (function () {
+      var svg = document.getElementById("svg1");
+      var sidebar = document.getElementById("sidebar");
+      var cutinSlider = document.getElementById("cutin-range");
+      var fadeSlider = document.getElementById("fade-range");
+      var blinkInput = document.getElementById("blink-input");
+      var sizeSlider = document.getElementById("size-range");
+      var replayButton = document.getElementById("replay-button");
+      var closeButton = document.getElementById("close-sidebar");
+      var cutinValue = document.getElementById("cutin-value");
+      var fadeValue = document.getElementById("fade-value");
+      var blinkValue = document.getElementById("blink-value");
+      var sizeValue = document.getElementById("size-value");
+      var paths = document.querySelectorAll(".stroke");
+      var cursor = document.getElementById("path19");
+
+      var initialSize = Math.round(svg.getBoundingClientRect().height);
+      if (initialSize > 0) {
+        sizeSlider.value = initialSize;
+        sizeValue.textContent = initialSize + "px";
+      }
+
+      var cutinDuration = parseFloat(cutinSlider.value);
+      var fadeRatio = parseFloat(fadeSlider.value);
+      var blinkRate = parseFloat(blinkInput.value);
+      var blinkPeriod = 60 / blinkRate;
+      var elementSize = parseFloat(sizeSlider.value);
+      fadeValue.textContent = Math.round(fadeRatio * 100) + "%";
+
+      document.documentElement.style.setProperty("--cutin-duration", cutinDuration + "s");
+      document.documentElement.style.setProperty("--cutin-delay", cutinDuration + "s");
+      document.documentElement.style.setProperty("--blink-period", blinkPeriod + "s");
+      document.documentElement.style.setProperty("--element-size", elementSize + "px");
+      svg.style.width = elementSize + "px";
+      svg.style.height = elementSize + "px";
+
+      function applyCursorBlink() {
+        cursor.style.opacity = 0;
+        cursor.style.animation = "none";
+        cursor.getBoundingClientRect();
+        cursor.style.animation = "blink " + blinkPeriod + "s infinite cubic-bezier(0.33, 1, 0.68, 1) " + cutinDuration + "s";
+      }
+
+      function applyCutInDuration(value) {
+        var duration = value + "s";
+        var fadeDuration = (value * fadeRatio).toFixed(2) + "s";
+        document.documentElement.style.setProperty("--cutin-duration", duration);
+        document.documentElement.style.setProperty("--cutin-delay", duration);
+        paths.forEach(function (path) {
+          path.style.animation = fadeRatio > 0 ? "fadeIn " + fadeDuration : "none";
+          path.style.transition = path.style.WebkitTransition =
+            "stroke-dashoffset " + duration + " cubic-bezier(0.87, 0, 0.13, 1)";
+        });
+        applyCursorBlink();
+      }
+
+      function applyFadeRatio(value) {
+        fadeRatio = value;
+        fadeValue.textContent = Math.round(value * 100) + "%";
+        paths.forEach(function (path) {
+          var fadeDuration = (cutinDuration * value).toFixed(2) + "s";
+          path.style.animation = value > 0 ? "fadeIn " + fadeDuration : "none";
+        });
+      }
+
+      function applyBlinkPeriod(value) {
+        document.documentElement.style.setProperty("--blink-period", value + "s");
+        applyCursorBlink();
+      }
+
+      function normalizeBlinkRate(raw) {
+        var rate = parseFloat(raw);
+        if (!isFinite(rate)) return blinkRate;
+        rate = Math.round(rate);
+        return Math.min(300, Math.max(6, rate));
+      }
+
+      function applyBlinkRate(rate) {
+        blinkRate = rate;
+        blinkPeriod = 60 / rate;
+        blinkInput.value = rate;
+        blinkValue.textContent = rate + "/min";
+        applyBlinkPeriod(blinkPeriod);
+      }
+
+      function applyElementSize(value) {
+        document.documentElement.style.setProperty("--element-size", value + "px");
+        svg.style.width = value + "px";
+        svg.style.height = value + "px";
+      }
+
+      function playCutIn() {
+        var fadeDuration = (cutinDuration * fadeRatio).toFixed(2) + "s";
+        applyCursorBlink();
+        paths.forEach(function (path) {
+          var length = path.getTotalLength();
+          path.style.transition = path.style.WebkitTransition = "none";
+          path.style.strokeDasharray = length + " " + length;
+          path.style.strokeDashoffset = length;
+          path.style.opacity = 1;
+          path.style.animation = "none";
+          path.getBoundingClientRect();
+          path.style.animation = fadeRatio > 0 ? "fadeIn " + fadeDuration : "none";
+          path.style.transition = path.style.WebkitTransition =
+            "stroke-dashoffset " + cutinDuration + "s cubic-bezier(0.87, 0, 0.13, 1)";
+          path.style.strokeDashoffset = "0";
+        });
+      }
+
+      playCutIn();
+
+      replayButton.addEventListener("click", playCutIn);
+
+      cutinSlider.addEventListener("input", function () {
+        cutinDuration = parseFloat(this.value);
+        cutinValue.textContent = cutinDuration + "s";
+        applyCutInDuration(cutinDuration);
+      });
+
+      fadeSlider.addEventListener("input", function () {
+        applyFadeRatio(parseFloat(this.value));
+      });
+
+      blinkInput.addEventListener("input", function () {
+        var rate = parseFloat(this.value);
+        if (!isFinite(rate) || rate <= 0) return;
+        rate = Math.min(300, rate);
+        blinkRate = rate;
+        blinkPeriod = 60 / rate;
+        blinkValue.textContent = rate + "/min";
+        applyBlinkPeriod(blinkPeriod);
+      });
+
+      blinkInput.addEventListener("change", function () {
+        applyBlinkRate(normalizeBlinkRate(this.value));
+      });
+
+      sizeSlider.addEventListener("input", function () {
+        elementSize = parseFloat(this.value);
+        sizeValue.textContent = elementSize + "px";
+        applyElementSize(elementSize);
+      });
+
+      function openSidebar() {
+        sidebar.classList.add("open");
+        sidebar.setAttribute("aria-hidden", "false");
+      }
+
+      function closeSidebar() {
+        sidebar.classList.remove("open");
+        sidebar.setAttribute("aria-hidden", "true");
+      }
+
+      function toggleSidebar() {
+        if (sidebar.classList.contains("open")) {
+          closeSidebar();
+        } else {
+          openSidebar();
+        }
+      }
+
+      closeButton.addEventListener("click", closeSidebar);
+
+      document.addEventListener("dblclick", function (event) {
+        if (!sidebar.classList.contains("open")) {
+          openSidebar();
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.key === "s" || event.key === "S" || event.code === "KeyS") {
+          event.preventDefault();
+          toggleSidebar();
+        } else if (event.key === "p" || event.key === "P" || event.code === "KeyP") {
+          event.preventDefault();
+          playCutIn();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

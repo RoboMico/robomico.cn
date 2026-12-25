@@ -37,36 +37,40 @@ layout: compress
       {% include banners/{{ banner }}.html %}
     {% endunless %}
 
-    <div id="main-wrapper" class="d-flex justify-content-center">
-      <div class="container d-flex flex-column px-xxl-5">
-        <div class="row flex-grow-1">
-          <main aria-label="Main Content" class="px-md-4">
-            {% if layout.refactor or layout.layout == 'default' %}
-              {% include refactor-content.html content=content lang=lang %}
-            {% else %}
-              {{ content }}
-            {% endif %}
-          </main>
-        </div>
-        <div class="row">
-          <!-- tail -->
-          <div id="tail-wrapper" class="px-md-4">
-            {% for _include in layout.tail_includes %}
-              {% assign _include_path = _include | append: '.html' %}
-              {% include {{ _include_path }} lang=lang %}
-            {% endfor %}
+    {% if layout.fullscreen %}
+      {{ content }}
+    {% else %}
+      <div id="main-wrapper" class="d-flex justify-content-center">
+        <div class="container d-flex flex-column px-xxl-5">
+          <div class="row flex-grow-1">
+            <main aria-label="Main Content" class="px-md-4">
+              {% if layout.refactor or layout.layout == 'default' %}
+                {% include refactor-content.html content=content lang=lang %}
+              {% else %}
+                {{ content }}
+              {% endif %}
+            </main>
+          </div>
+          <div class="row">
+            <!-- tail -->
+            <div id="tail-wrapper" class="px-md-4">
+              {% for _include in layout.tail_includes %}
+                {% assign _include_path = _include | append: '.html' %}
+                {% include {{ _include_path }} lang=lang %}
+              {% endfor %}
 
-            {% include_cached footer.html lang=lang %}
+              {% include_cached footer.html lang=lang %}
+            </div>
           </div>
         </div>
-      </div>
 
-      <aside aria-label="Scroll to Top">
-        <button id="back-to-top" type="button" class="btn btn-lg btn-box-shadow">
-          <i class="fas fa-angle-up"></i>
-        </button>
-      </aside>
-    </div>
+        <aside aria-label="Scroll to Top">
+          <button id="back-to-top" type="button" class="btn btn-lg btn-box-shadow">
+            <i class="fas fa-angle-up"></i>
+          </button>
+        </aside>
+      </div>
+    {% endif %}
 
     <div id="mask" class="d-none position-fixed w-100 h-100 z-1"></div>
 

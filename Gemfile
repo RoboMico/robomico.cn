@@ -16,6 +16,7 @@ gem "wdm", "~> 0.2.0", :platforms => [:windows]
 gem "csv"
 gem "logger"
 gem "base64"
+gem "erb"
 group :jekyll_plugins do
   gem "jekyll-paginate-v2"
 end

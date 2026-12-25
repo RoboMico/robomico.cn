@@ -1,9 +1,15 @@
 # The layout text of site
 
 bio: "Robot Enjoyer / YouTuber / Minecrafter / Rhythm Games Player / Programmer / Tech Lover / Chinese 🇨🇳"
-memset-slogan: 'Music from a <font color="#4493fc">rational</font> mind.'
-memset-scroll-down: 'Scroll Down to View'
-ncm: "Netease Cloud Music"
+
+memset:
+  slogan: 'Music from a <font color="#4493fc">rational</font> mind.'
+  link-bilibili: 'Bilibili'
+  link-youtube: 'YouTube'
+  link-bandcamp: 'Bandcamp'
+  link-ncm: "Netease Cloud Music"
+  discography: 'Discography'
+  copyright: 'Copyright Notice'
 # ----- Commons label -----
 
 spoiler-summary: "Click to Unfold"

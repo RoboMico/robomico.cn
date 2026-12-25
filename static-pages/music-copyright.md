@@ -5,22 +5,73 @@ title: memset(0x3f) Music Copyright Notice
 permalink: /music-copyright
 ---
 
+## General
+
+Unless otherwise stated, all music works I publish under the name _memset(0x3f)_ on any platform, as well as related works originally created by me, are licensed to users under the [**Creative Commons Attribution 4.0 International License (CC BY 4.0)**](https://creativecommons.org/licenses/by/4.0/legalcode.en). By downloading any track or related resource file from the [Discography page](/memset0x3f/discography), you are deemed to have read and agreed to the full text of that license.
+
+<!--prettier-ignore-start-->
+
+> **Disclaimer:** The contents below on this page (except for the [Attribution Guidance](#attribution-guidance) section) are provided only for the convenience of users as a reference, and do not constitute any legally binding commitment or provision.
+{: .prompt-warning }
+
+<!--prettier-ignore-end-->
+
 ## What you may do with my music
 
 **Anything.** As long as you do not break the law or harm others. This includes but is not limited to:
 
 - Downloading it to your phone or MP3 player and putting it on repeat;
-- Uploading it to other streaming platforms (as long as when agreeing to the relevant terms of service of those streaming platforms, you do not violate any of the other conditions set forth on this page);
+- Uploading it to other streaming platforms;
 - Using it in videos or livestreams;
-- Including it in free, non-commercial rhythm games for everyone to play;
-- Including it in a commercial rhythm game and selling it as part of a single track or track pack;
+- Using it as game BGM;
+- Including it in rhythm games and selling them for people to play;
 - Playing it publicly at parties or music festival shows;
 - Using it to train machine learning or AI models;
 - ...
 
-## Conditions for using my music
+Provided that:
 
-**Credit me where it is reasonable and obvious**: memset(0x3f). Linking to me or to the specific track is even better.
+1. When uploading my music (or works that make use of my music) to a third-party platform or entering into a related contract, you do not exercise rights that the CC BY 4.0 license does not grant you, such as sublicensing.
+2. You credit me in a reasonable and obvious place, as detailed in the next section.
+
+## Attribution Guidance
+
+Where a track title needs to be shown and the author information is strongly tied to it (for example, music platforms, playlists, rhythm game song selection screens), please display the track title together with my artist name `memset(0x3f)` in a reasonable and prominent place.
+
+Where it is inconvenient to show the track title and its author (for example, in videos, livestreams, or game BGM), please add the attribution information as part of your work (for example, in the end credits of a video or in a game's credits list), or on the associated detail or description page, following the format below:
+
+```plaintext
+"<Track title 1>", "<Track title 2>", ..., by memset(0x3f) (https://robomico.cn/memset0x3f)
+Licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+```
+
+Also provided are several standard reference entry templates:
+
+National Standards of China (GB/T 7714—2025):
+
+```plaintext
+memset(0x3f). <Song title>[EB/OL]. (<Publication date>)[<Citation date>]. <URL of the track on any website or platform>. CC BY 4.0.
+```
+
+APA 7th edition:
+
+```plaintext
+memset(0x3f). (<Publication year>). <Song title> [Audio recording]. <Source website or platform>. <URL of the track on that website or platform>. CC BY 4.0.
+```
+
+BibTeX:
+
+```bibtex
+@misc{memset0x3f,
+  author       = {memset0x3f},
+  title        = {<Song title>},
+  year         = {<Publication year>},
+  howpublished = {Online audio recording},
+  url          = {<URL of the track on any website or platform>},
+  note         = {Licensed under CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}.}
+}
+```
 
 ## Payment
 
@@ -28,13 +79,13 @@ The rights to commercial and non-commercial use, as well as the right to redistr
 
 Downloading MP3/OGG files of my music is **free**. (Tracks released after October 2025 will use OGG as the free download format.)
 
-Downloading lossless WAV versions of my music is **paid**. You can purchase individual tracks on NetEase Cloud Music (CNY 2 per track) or Bandcamp (USD 0.5 per track).
+Downloading lossless WAV versions of my music is **paid**. You can purchase individual tracks on Bandcamp (USD 0.5 per track).
 
 If you reach out to me on your own initiative with a reasonable reason (for example, you would like to be friends), I will provide the lossless WAV files **free of charge**.
 
 ## Artwork
 
-If the artwork was made by me, then everything on this page applies equally to that artwork.
+Artwork created by me is likewise licensed under CC BY 4.0.
 
 If the artwork was made by someone else (either it references someone else's work or was commissioned), then the copyright belongs to the original artist. Please do not use it for any other purpose without the original artist's permission.
 
@@ -45,10 +96,6 @@ Tracks labeled as Remix can be regarded as collaborations between me and the ori
 Tracks labeled as Bootleg are remixes made without the original artist's authorization. I do not hold the copyright to these works. If you are the original artist, you have the right to request that the corresponding track be taken down.
 
 ## Q&A
-
-### Is there a more authoritative, legally binding license?
-
-You may treat all of my works as licensed under the [**Creative Commons Attribution 4.0 International License (CC BY 4.0)**](https://creativecommons.org/licenses/by/4.0/legalcode.en).
 
 ### Do I need to contact you / mention you / let you know before using your music?
 
@@ -78,7 +125,7 @@ tl; dr: yes, provided you cite the source of the original track and credit the a
 
 Yes, provided you comply with the CC BY 4.0 license. There is no essential difference between this and ordinary use (downloading and playing, redistribution, adaptation, and so on).
 
-If you plan to publicly release a dataset or model weights, I would appreciate it if you cited the data source and credited the original author.
+If you plan to publicly release a dataset or model weights, please provide attribution as required by the [Attribution Guidance](#attribution-guidance) section.
 
 ## Stance on AI-Related Questions
 
