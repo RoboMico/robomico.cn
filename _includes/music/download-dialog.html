@@ -1,0 +1,47 @@
+{% assign _lang = include.lang | default: page.lang | default: site.lang %}
+{% assign dialog = site.data.locales[_lang].music.download_dialog %}
+{% capture copyright_url %}{% include get-url-in-lang.html lang=_lang url='/music-copyright' %}{% endcapture %}
+{% assign copyright_url = copyright_url | strip %}
+
+<dialog
+  id="music-download-dialog"
+  class="music-download-dialog"
+  aria-labelledby="music-download-dialog-title"
+  aria-describedby="music-download-dialog-description"
+  data-music-download-dialog>
+  <div class="music-download-dialog-body">
+    <button
+      type="button"
+      class="music-download-dialog-close"
+      aria-label="{{ dialog.close }}"
+      data-music-download-close>
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <div class="music-download-dialog-header">
+      <div class="music-download-dialog-icon" aria-hidden="true">
+        <i class="fa-solid fa-copyright"></i>
+      </div>
+      <div id="music-download-dialog-title" class="music-download-dialog-title">
+        {{ dialog.title }}
+      </div>
+    </div>
+    <p id="music-download-dialog-description" class="music-download-dialog-description">
+      {{ dialog.description }}
+    </p>
+    <a
+      class="music-download-dialog-link"
+      href="{{ copyright_url }}"
+      target="_blank"
+      rel="noopener noreferrer">
+      <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+      <span>{{ dialog.link }}</span>
+      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+    </a>
+  </div>
+  <button
+    type="button"
+    class="music-download-dialog-btn music-download-dialog-confirm"
+    data-music-download-confirm>
+    {{ dialog.confirm }}
+  </button>
+</dialog>

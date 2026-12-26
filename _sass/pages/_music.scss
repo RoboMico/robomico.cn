@@ -190,7 +190,7 @@
     display: inline-flex;
     align-items: center;
     padding: 0.12rem 0.2rem;
-    color: rgb(255, 255, 255, 0.64);
+    color: rgb(255 255 255 / 64%);
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1.4;
@@ -453,7 +453,7 @@
   .music-project-hero .music-btn {
     padding: 0.55rem 0.82rem;
     border-color: rgb(255 255 255 / 18%);
-    background: rgba(56, 56, 56, 0.596);
+    background: rgb(56 56 56 / 59.6%);
     color: rgb(255 255 255 / 92%);
 
     > i:first-child,
@@ -525,15 +525,91 @@
     }
   }
 
-  .music-actions,
-  .music-resource-list {
+  .music-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.55rem;
   }
 
   .music-resource-list {
-    align-items: stretch;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--main-border-color);
+    border-radius: v.$radius-lg;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+  }
+
+  .music-resource-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    color: var(--text-color);
+    text-decoration: none;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
+
+    & + .music-resource-item {
+      border-top: 1px solid var(--main-border-color);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: var(--sidebar-hover-bg);
+      color: var(--text-color);
+      text-decoration: none;
+
+      .music-resource-icon {
+        border-color: rgb(var(--music-accent) / 42%);
+        background: rgb(var(--music-accent) / 18%);
+      }
+
+      .music-resource-tail {
+        color: rgb(var(--music-accent));
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgb(var(--music-accent) / 70%);
+      outline-offset: -2px;
+    }
+  }
+
+  .music-resource-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgb(var(--music-accent) / 24%);
+    border-radius: 8px;
+    background: rgb(var(--music-accent) / 10%);
+    color: rgb(var(--music-accent));
+    font-size: 0.82rem;
+    transition:
+      border-color 0.18s ease,
+      background-color 0.18s ease;
+  }
+
+  .music-resource-label {
+    flex: 1;
+    min-width: 0;
+    color: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .music-resource-tail {
+    flex-shrink: 0;
+    color: var(--text-muted-color);
+    font-size: 0.78rem;
+    transition: color 0.18s ease;
   }
 
   .music-btn {
@@ -704,11 +780,13 @@
   .music-entry-title {
     flex: 1;
     min-width: 0;
+    overflow: hidden;
     color: var(--heading-color);
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.4;
-    overflow-wrap: anywhere;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .music-entry-summary-meta {
@@ -728,7 +806,20 @@
     transform: rotate(180deg);
   }
 
+  .music-entry.is-closing {
+    border-color: var(--main-border-color);
+
+    .music-entry-chevron {
+      transform: rotate(0deg);
+    }
+  }
+
   .music-entry-body {
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .music-entry-body-inner {
     display: flex;
     flex-direction: column;
     gap: 0.95rem;
@@ -773,26 +864,15 @@
 
   @include bp.lt(bp.get(sm)) {
     .music-entry-summary {
-      flex-wrap: wrap;
       gap: 0.55rem 0.65rem;
       padding: 0.75rem 0.8rem;
     }
 
-    .music-entry-title {
-      flex: 1 1 calc(100% - 4.5rem);
-    }
-
     .music-entry-summary-meta {
-      width: auto;
-      margin-left: 2.65rem;
       font-size: 0.78rem;
     }
 
-    .music-entry-chevron {
-      margin-left: auto;
-    }
-
-    .music-entry-body {
+    .music-entry-body-inner {
       padding: 0.85rem;
     }
 
@@ -800,8 +880,219 @@
       width: 100%;
     }
 
-    .music-btn-download .music-btn-label {
-      flex: 1;
+    .music-resource-item {
+      gap: 0.6rem;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .music-resource-label {
+      font-size: 0.86rem;
+    }
+  }
+}
+
+@keyframes music-download-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.music-download-dialog {
+  --music-accent: 68 147 252;
+
+  box-sizing: border-box;
+  width: min(calc(100vw - 2rem), 32rem);
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: var(--card-bg);
+  box-shadow: 0 24px 64px -16px rgb(0 0 0 / 48%);
+  color: var(--text-color);
+
+  &::backdrop {
+    background: rgb(7 11 18 / 62%);
+    backdrop-filter: blur(3px);
+  }
+
+  &[open] {
+    animation: music-download-dialog-in 0.18s ease-out;
+  }
+
+  .music-download-dialog-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    border: 1px solid var(--main-border-color);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    background: var(--card-bg);
+  }
+
+  .music-download-dialog-close {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: v.$radius-sm;
+    background: transparent;
+    color: var(--text-muted-color);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      color 0.18s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--btn-border-color);
+      background: var(--sidebar-hover-bg);
+      color: var(--text-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgb(var(--music-accent) / 70%);
+      outline-offset: 2px;
+    }
+  }
+
+  .music-download-dialog-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding-right: 2.25rem;
+  }
+
+  .music-download-dialog-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid rgb(var(--music-accent) / 28%);
+    border-radius: 10px;
+    background: rgb(var(--music-accent) / 12%);
+    color: rgb(var(--music-accent));
+    font-size: 1.05rem;
+  }
+
+  .music-download-dialog-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: var(--heading-color);
+    font-family: v.$font-family-heading;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .music-download-dialog-description {
+    margin: 0;
+    color: var(--text-muted-color);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .music-download-dialog-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid rgb(var(--music-accent) / 30%);
+    border-radius: v.$radius-sm;
+    background: rgb(var(--music-accent) / 8%);
+    color: rgb(var(--music-accent));
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none;
+    transition:
+      border-color 0.18s ease,
+      background-color 0.18s ease,
+      color 0.18s ease;
+
+    > i:last-child {
+      font-size: 0.7rem;
+      opacity: 0.75;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: rgb(var(--music-accent) / 55%);
+      background: rgb(var(--music-accent) / 14%);
+      color: rgb(var(--music-accent));
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgb(var(--music-accent) / 70%);
+      outline-offset: 2px;
+    }
+  }
+
+  .music-download-dialog-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0.7rem 1rem;
+    border: 1px solid transparent;
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      border-color 0.18s ease,
+      background-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .music-download-dialog-confirm {
+    width: 100%;
+    border: 1px solid rgb(var(--music-accent));
+    border-radius: 0 0 14px 14px;
+    background: var(--card-bg);
+    color: rgb(var(--music-accent));
+
+    &:hover,
+    &:focus-visible {
+      border-color: rgb(var(--music-accent) / 80%);
+      background: var(--card-bg);
+      color: rgb(var(--music-accent) / 85%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid rgb(var(--music-accent) / 70%);
+      outline-offset: -3px;
+    }
+  }
+
+  @include bp.lt(bp.get(sm)) {
+    .music-download-dialog-body {
+      padding: 1.25rem;
     }
   }
 }
@@ -809,8 +1100,15 @@
 @media (prefers-reduced-motion: reduce) {
   #music-project .music-back-link,
   #music-project .music-btn,
+  #music-project .music-resource-item,
+  #music-project .music-resource-icon,
+  #music-project .music-resource-tail,
   #music-project .music-entry,
   #music-project .music-entry-chevron {
     transition: none;
+  }
+
+  .music-download-dialog[open] {
+    animation: none;
   }
 }

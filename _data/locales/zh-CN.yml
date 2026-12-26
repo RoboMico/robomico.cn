@@ -56,7 +56,7 @@ music:
     cc-by-4.0: '允许自由使用、分享和改编，但需署名。'
     arr: '保留所有权利，未经原作者许可请勿挪作它用。'
     bootleg: '未经原作者授权的改编作品。仅供交流分享，请勿二次传播或用于商业用途。如您是原权利人，可要求下架。'
-    mixed: '此文件的各部分内容使用不同的协议进行授权，具体请参阅相关文档或本页面中的条目详情。'
+    mixed: '此文件的各部分内容使用不同的协议进行授权，具体请参阅随附文档或本页面说明。'
   resource_labels:
     track-mp3: '曲目文件（MP3）'
     track-ogg: '曲目文件（OGG）'
@@ -73,6 +73,12 @@ music:
   page: '第'
   previous_page: '上一页'
   next_page: '下一页'
+  download_dialog:
+    title: '下载前请阅读音乐版权说明'
+    description: '下载任何资源前，请先阅读音乐版权说明页面，了解作品的授权协议与使用规范。'
+    link: '阅读音乐版权说明'
+    confirm: '我已阅读且知晓，24小时内不再提示'
+    close: '关闭'
 # ----- Commons label -----
 
 spoiler-summary: "点击展开"

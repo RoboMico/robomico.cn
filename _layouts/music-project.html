@@ -100,32 +100,34 @@ no-banner: true
             </summary>
 
             <div class="music-entry-body">
-              {% if entry.release_date %}
-                <div class="music-entry-date">
-                  <span class="music-subheading">{{ music.release_date }}:</span>
-                  <time datetime="{{ entry.release_date }}">
-                    {{ entry.release_date | date: df_strftime }}
-                  </time>
-                </div>
-              {% endif %}
+              <div class="music-entry-body-inner">
+                {% if entry.release_date %}
+                  <div class="music-entry-date">
+                    <span class="music-subheading">{{ music.release_date }}:</span>
+                    <time datetime="{{ entry.release_date }}">
+                      {{ entry.release_date | date: df_strftime }}
+                    </time>
+                  </div>
+                {% endif %}
 
-              {% if entry.links.size > 0 %}
-                <div class="music-entry-links">
-                  <div class="music-subheading">{{ music.links }}</div>
-                  {% include music/link-buttons.html links=entry.links lang=lang %}
-                </div>
-              {% endif %}
+                {% if entry.links.size > 0 %}
+                  <div class="music-entry-links">
+                    <div class="music-subheading">{{ music.links }}</div>
+                    {% include music/link-buttons.html links=entry.links lang=lang %}
+                  </div>
+                {% endif %}
 
-              {% if entry.resources.size > 0 %}
-                <div class="music-entry-resources">
-                  <div class="music-subheading">{{ music.resources }}</div>
-                  {% include music/resource-buttons.html
-                    resources=entry.resources
-                    project_id=project.id
-                    lang=lang
-                  %}
-                </div>
-              {% endif %}
+                {% if entry.resources.size > 0 %}
+                  <div class="music-entry-resources">
+                    <div class="music-subheading">{{ music.resources }}</div>
+                    {% include music/resource-buttons.html
+                      resources=entry.resources
+                      project_id=project.id
+                      lang=lang
+                    %}
+                  </div>
+                {% endif %}
+              </div>
             </div>
           </details>
         {% endfor %}
@@ -146,4 +148,8 @@ no-banner: true
       %}
     </section>
   {% endif %}
+
+  {% include music/download-dialog.html lang=lang %}
 </div>
+
+<script defer src="{{ '/assets/js/dist/music-project.min.js' | relative_url }}"></script>

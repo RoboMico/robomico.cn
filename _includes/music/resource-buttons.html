@@ -7,7 +7,7 @@
       {% assign filename = resource.filename | default: resource.id %}
       {% capture resource_path %}/music/{{ include.project_id }}/{{ filename }}{% endcapture %}
       {% capture download_url %}{% include static-link.html path=resource_path %}{% endcapture %}
-      {% assign download_url = download_url | strip %}
+      {% assign download_url = download_url | strip | append: '?download' %}
       {% assign license_key = resource.license | default: 'arr' %}
       {% assign license_label = music.license[license_key] | default: license_key %}
       {% assign license_desc = music.license_desc[license_key] | default: license_label %}
@@ -15,16 +15,28 @@
 
       {% assign display_label = music.resource_labels[resource.id] | default: music.resource_labels.other | default: resource.id %}
 
+      {% assign resource_icon = 'fa-solid fa-file-arrow-down' %}
+      {% if resource.id contains 'track' %}
+        {% assign resource_icon = 'fa-solid fa-music' %}
+      {% elsif resource.id contains 'cover' %}
+        {% assign resource_icon = 'fa-solid fa-image' %}
+      {% endif %}
+
       <a
-        class="music-btn music-btn-download"
+        class="music-resource-item"
         href="{{ download_url }}"
-        download
-        title="{{ license_desc }}"
-        data-bs-toggle="tooltip"
-        data-bs-placement="top">
-        <i class="fa-solid fa-download" aria-hidden="true"></i>
-        <span class="music-btn-label">{{ display_label }}</span>
-        <span class="music-license music-license-{{ license_class }}">{{ license_label }}</span>
+        download="{{ filename | escape }}"
+        data-download-filename="{{ filename | escape }}">
+        <span class="music-resource-icon" aria-hidden="true">
+          <i class="{{ resource_icon }}"></i>
+        </span>
+        <span class="music-resource-label">{{ display_label }}</span>
+        <span
+          class="music-license music-license-{{ license_class }}"
+          title="{{ license_desc }}"
+          data-bs-toggle="tooltip"
+          data-bs-placement="top">{{ license_label }}</span>
+        <i class="fa-solid fa-download music-resource-tail" aria-hidden="true"></i>
       </a>
     {% endfor %}
   </div>

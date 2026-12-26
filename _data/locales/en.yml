@@ -56,7 +56,7 @@ music:
     cc-by-4.0: 'Free to use, share, and adapt with attribution.'
     arr: 'All rights reserved. Do not reuse without permission from the original author.'
     bootleg: 'Adaptation made without the original author''s authorization. For sharing only; do not redistribute or use commercially. If you are the original rights holder, you may request its removal.'
-    mixed: 'The various parts of this file are licensed under different agreements. For details, please refer to the relevant documentation or the entry details on this page.'
+    mixed: 'The various parts of this file are licensed under different agreements. For details, please refer to the accompanying documentation or the instructions on this page.'
   resource_labels:
     track-mp3: 'Track file (MP3)'
     track-ogg: 'Track file (OGG)'
@@ -73,6 +73,12 @@ music:
   page: 'Page'
   previous_page: 'Previous page'
   next_page: 'Next page'
+  download_dialog:
+    title: 'Please read the music copyright notice before downloading'
+    description: 'Before downloading any resource, please read the music copyright notice page to learn about the licensing terms and usage guidelines.'
+    link: 'Read the music copyright notice'
+    confirm: 'I have read and understood the terms, do not remind me in 24 hours'
+    close: 'Close'
 # ----- Commons label -----
 
 spoiler-summary: "Click to Unfold"

@@ -21,9 +21,9 @@
   - `links`: 该条目关联的外部链接，格式同前。
   - `resources`: 该条目的资源列表。键为资源的内部ID，值是一个符合以下格式的对象：
     - `license`: 该资源适用的协议。允许的值有：`cc-by-4.0`、`arr`（All Rights Reserved）、`bootleg`（未授权改编）。
-    - `filename`: 该资源的文件名。最终得到的下载链接按该格式拼接：`https://static.robomico.cn/music/<项目ID>/<filename>`。
+    - `filename`: 该资源的文件名。最终得到的下载链接为 `https://static.robomico.cn/music/<项目ID>/<filename>?download`，其中 `?download` 用于触发静态资源主机返回附件下载响应头。
 - `resources`: 该项目的资源列表，格式同前。
 
 项目页面的正文保存在 `music-projects/<语言>/<项目ID>.md` 中（语言目录为 `en`、`zh-CN`），文件使用 `music-project` 布局，正文支持 Markdown；页面中的结构化内容由该布局根据本文件夹的 YAML 元信息自动渲染。
 
-注意：以上出现的 `https://static.robomico.cn/` 链接仅为方便表述所用，实际实现应使用[static-link](/_includes/static-link.html)函数获取基础URL。
+注意：以上出现的 `https://static.robomico.cn/` 链接仅为方便表述所用，实际实现应使用[static-link](/_includes/static-link.html)函数获取基础URL，并在下载链接末尾附加 `?download` 查询参数。

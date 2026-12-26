@@ -81,6 +81,7 @@ export default [
   build('post'),
   build('misc'),
   build('memset0x3f'),
+  build('music-project'),
   build('theme', { outputName: 'Theme' }),
   build('app', { src: SRC_PWA, jekyll: true }),
   build('sw', { src: SRC_PWA, jekyll: true })
