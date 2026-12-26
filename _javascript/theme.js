@@ -138,15 +138,16 @@ class Theme {
    */
   static update(mode) {
     const newTheme = mode === this.Mode.SYSTEM ? this.#systemTheme : mode;
-
-    if (newTheme !== this.resolvedTheme) {
-      this.#notify();
-    }
+    const changed = newTheme !== this.resolvedTheme;
 
     this.#apply(newTheme, { persist: mode !== this.Mode.SYSTEM });
 
     if (mode === this.Mode.SYSTEM) {
       this.#clearStorage();
+    }
+
+    if (changed) {
+      this.#notify();
     }
   }
 }

@@ -4,6 +4,9 @@
 
 export function back2top() {
   const btn = document.getElementById('back-to-top');
+  if (!btn) {
+    return;
+  }
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {

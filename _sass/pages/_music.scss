@@ -2,13 +2,13 @@
 @use '../abstracts/breakpoints' as bp;
 @use '../abstracts/mixins' as mx;
 
-#music-discography,
+.music-discography,
 #music-project {
   --music-accent: 68 147 252;
   --music-line-height: 1.6;
 }
 
-#music-discography {
+.music-discography {
   margin-top: 2rem;
 
   @include bp.lg {

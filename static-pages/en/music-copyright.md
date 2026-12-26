@@ -7,7 +7,7 @@ permalink: /music-copyright
 
 ## General
 
-Unless otherwise stated, all music works I publish under the name _memset(0x3f)_ on any platform, as well as related works originally created by me, are licensed to users under the [**Creative Commons Attribution 4.0 International License (CC BY 4.0)**](https://creativecommons.org/licenses/by/4.0/legalcode.en). By downloading any track or related resource file from the [Discography page](/memset0x3f/discography), you are deemed to have read and agreed to the full text of that license.
+Unless otherwise stated, all music works I publish under the name _memset(0x3f)_ on any platform, as well as related works originally created by me, are licensed to users under the [**Creative Commons Attribution 4.0 International License (CC BY 4.0)**](https://creativecommons.org/licenses/by/4.0/legalcode.en). By downloading any track or related resource file from the [Discography page](/memset0x3f#discography), you are deemed to have read and agreed to the full text of that license.
 
 <!--prettier-ignore-start-->
 

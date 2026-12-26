@@ -172,7 +172,7 @@ pagination:
     before: 2
     after: 2
 
-# Pagination of the discography (music projects catalog) pages
+# In-page pagination of the discography (music projects catalog) list
 music:
   per_page: 10
 

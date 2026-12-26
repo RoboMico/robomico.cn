@@ -3,44 +3,11 @@
 {% assign disc = page.discography %}
 
 {% if disc and disc.total_pages > 1 %}
-  <nav class="music-pagination" aria-label="{{ music.page }}">
-    <ul class="pagination align-items-center mt-4 mb-0">
-      <li class="page-item {% unless disc.previous_page_url %}disabled{% endunless %}">
-        <a
-          class="page-link"
-          href="{% if disc.previous_page_url %}{{ disc.previous_page_url | relative_url }}{% else %}#{% endif %}"
-          aria-label="{{ music.previous_page }}">
-          <i class="fas fa-angle-left" aria-hidden="true"></i>
-        </a>
-      </li>
-
-      {% for item in disc.page_items %}
-        {% if item.ellipsis %}
-          <li class="page-item disabled">
-            <span class="page-link">...</span>
-          </li>
-        {% else %}
-          <li class="page-item {% if item.current %}active{% endif %}">
-            <a class="page-link" href="{{ item.url | relative_url }}">
-              {{- item.num -}}
-            </a>
-          </li>
-        {% endif %}
-      {% endfor %}
-
-      <li class="page-index align-middle">
-        <span>{{ disc.current_page }}</span>
-        <span class="text-muted">/ {{ disc.total_pages }}</span>
-      </li>
-
-      <li class="page-item {% unless disc.next_page_url %}disabled{% endunless %}">
-        <a
-          class="page-link"
-          href="{% if disc.next_page_url %}{{ disc.next_page_url | relative_url }}{% else %}#{% endif %}"
-          aria-label="{{ music.next_page }}">
-          <i class="fas fa-angle-right" aria-hidden="true"></i>
-        </a>
-      </li>
-    </ul>
+  <nav
+    class="music-pagination"
+    data-music-pagination
+    aria-label="{{ music.page | escape }}"
+    data-previous-label="{{ music.previous_page | escape }}"
+    data-next-label="{{ music.next_page | escape }}">
   </nav>
 {% endif %}

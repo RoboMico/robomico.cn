@@ -1,0 +1,100 @@
+{% assign _lang = include.lang | default: page.lang | default: site.lang %}
+{% assign music = site.data.locales[_lang].music %}
+{% assign disc = page.discography %}
+{% assign df_strftime = site.data.locales[_lang].df.post.strftime | default: '%Y-%m-%d' %}
+
+<section
+  id="discography"
+  class="music-discography memset0x3f-discography"
+  data-music-discography
+  data-per-page="{{ disc.per_page | default: 10 }}"
+  data-total-projects="{{ disc.total_projects | default: 0 }}"
+  aria-label="{{ music.discography | default: site.data.locales[_lang].memset.discography }}">
+  <div class="music-discography-inner">
+    {% if disc and disc.projects.size > 0 %}
+      {% if disc.total_pages > 1 %}
+        <p class="music-pagination-summary" data-music-summary>
+          {{ music.page }}
+          <span data-music-current-page>{{ disc.current_page }}</span> / {{ disc.total_pages }}{% if _lang == 'zh-CN' %} 页{% endif %}
+          <span class="music-meta-sep" aria-hidden="true">·</span>
+          {{ disc.total_projects }}
+          {% if disc.total_projects == 1 %}
+            {{ music.project_count.one }}
+          {% else %}
+            {{ music.project_count.other }}
+          {% endif %}
+        </p>
+      {% endif %}
+
+      <div class="music-discography-groups" data-music-groups>
+        {% for group in disc.year_groups %}
+          {% assign year_label = group.year %}
+          {% if group.year == 'unknown' %}
+            {% assign year_label = music.unknown_year %}
+          {% endif %}
+          <section
+            class="music-year-group"
+            data-year="{{ group.year }}"
+            aria-labelledby="music-year-{{ group.year }}">
+            <h2 class="music-year-divider" id="music-year-{{ group.year }}">
+              <span class="music-year-label">{{ year_label }}</span>
+            </h2>
+
+            <div class="music-project-list">
+              {% for project in group.projects %}
+                {% assign pname = project.name[_lang] | default: project.name.en | default: project.id %}
+                {% assign bg = project.background %}
+                {% unless bg contains '://' %}
+                  {% assign bg = bg | relative_url %}
+                {% endunless %}
+                {% assign ec_label = music.entry_count.other %}
+                {% if project.entry_count == 1 %}
+                  {% assign ec_label = music.entry_count.one %}
+                {% endif %}
+
+                <a
+                  class="music-project-card"
+                  href="{{ project.url | relative_url }}"
+                  data-year="{{ group.year }}"
+                  data-year-label="{{ year_label | escape }}"
+                  data-bg="{{ bg | escape }}">
+                  <span class="music-project-card-body">
+                    <span class="music-project-card-title">{{ pname }}</span>
+                    <span class="music-project-card-meta">
+                      {% assign type_label = music.type[project.type] %}
+                      {% if type_label %}
+                        <span class="music-type-badge">{{ type_label }}</span>
+                      {% endif %}
+                      <span class="music-meta-item">
+                        <i class="far fa-calendar fa-fw" aria-hidden="true"></i>
+                        {% if project.release_date %}
+                          <time datetime="{{ project.release_date }}">
+                            {{ project.release_date | date: df_strftime }}
+                          </time>
+                        {% else %}
+                          --
+                        {% endif %}
+                      </span>
+                      {% if project.entry_count > 0 %}
+                        <span class="music-meta-item">
+                          <i class="fa-solid fa-music fa-fw" aria-hidden="true"></i>
+                          {{ project.entry_count }} {{ ec_label }}
+                        </span>
+                      {% endif %}
+                    </span>
+                  </span>
+                </a>
+              {% endfor %}
+            </div>
+          </section>
+        {% endfor %}
+      </div>
+
+      {% include music/pagination.html lang=_lang %}
+    {% else %}
+      <p class="music-empty">{{ music.empty }}</p>
+    {% endif %}
+  </div>
+
+  {% include footer.html lang=_lang %}
+</section>

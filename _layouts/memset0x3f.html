@@ -6,13 +6,14 @@ no-banner: true
 
 {% include lang.html %}
 
-<main id="memset0x3f-page" class="memset0x3f-page">
+<main id="memset0x3f-layout" class="memset0x3f-layout">
+  <section id="memset0x3f-page" class="memset0x3f-page">
   <div class="logo-wrapper">
     <a
       class="logo-link"
       href="{{ '/memset-animation.html' | relative_url }}"
       aria-label="memset-animation">
-      <svg viewBox="0 0 225 225" version="1.1" id="svg1">
+      <svg viewBox="0 60 225 105" version="1.1" id="svg1">
         <defs id="defs1" />
         <g id="layer1" transform="translate(-12.5, -12.5)">
           <path
@@ -66,12 +67,12 @@ no-banner: true
     })();
   </script>
 
-  <p>{{ site.data.locales[lang].memset.slogan }}</p>
+  <p data-tip data-tips="{{ site.data.locales[lang].memset.tips | jsonify | escape }}"></p>
 
   <div class="button-group">
     <div class="button-subgroup">
       <div class="fake-button button-discography">
-        <a href="{% include get-url-in-lang.html lang=lang url='/memset0x3f/discography' %}">
+        <a href="#discography" data-scroll-to-discography>
           <i class="fa-solid fa-list-ul"></i>
           <span class="button-label">{{ site.data.locales[lang].memset.discography }}</span>
         </a>
@@ -125,4 +126,9 @@ no-banner: true
       </div>
     </div>
   </div>
+  </section>
+
+  {% include music/discography.html lang=lang %}
+
+  <script defer src="{{ '/assets/js/dist/memset0x3f.min.js' | relative_url }}"></script>
 </main>

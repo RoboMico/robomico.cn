@@ -1,9 +1,31 @@
 # The layout text of site
 
-bio: "Robot Enjoyer / YouTuber / Minecrafter / Rhythm Games Player / Programmer / Tech Lover / Chinese 🇨🇳"
+bio: "Robot Enjoyer / YouTuber / Minecrafter / Rhythm Games Player / Programmer / Tech Lover / Chinese can fly"
 
 memset:
-  slogan: 'Music from a <font color="#4493fc">rational</font> mind.'
+  tips:
+    - 'Not to be confused with <a href="https://cppreference.net/c/string/byte/memset.html">the function in C standard library</a>.'
+    - 'FULL ELECTRIC DISCHARGE ⚡ Heaven & Earth'
+    - 'SOMEBODY SCREAM!!!'
+    - 'Hot take: Hot takes are not made by heating bamboo.'
+    - '<a href="https://wiki.gtnewhorizons.com/wiki/Stargate">gregtech</a> <a href="/memset0x3f/stargate">stargate</a><a href="https://www.bilibili.com/video/BV1yxreYEEQP?comment_on=1&comment_root_id=291965636992&share_tag=s_i#reply291965636992">,,</a>'
+    - 'Since 2013 (when I first learned playing piano)!'
+    - 'Why do I have so many handles?'
+    - 'Seriously, how is a cake supposed to walk?'
+    - 'The symbolic meaning of the <a href="https://www.youtube.com/watch?v=dkYHgxfQZBA">camellia</a> is: My heart, my words, my thoughts, my voices, my love...'
+    - 'How many times have you refreshed the page to see this sentence?'
+    - '[Insert a riddle that looks like an ARG clue]'
+    - 'Have you ever tried clicking the logo above?'
+    - 'The Great Spirit of Open Source!'
+    - '0x3f3f3f3f=1061109567'
+    - 'haha🤣six seven~🤪👐'
+    - 'Taishi is the GOAT👍'
+    - 'You kept refreshing the page to appreciate the logo <a href="/memset-animation.html">animation</a> above... right?'
+    - 'Brand new audio visualizer application, 100% Vibe Coded! (Not open sourced)'
+    - 'I should have put this thing at the <a href="/">home page</a>...'
+    - '<a href="https://www.webtoons.com/en/canvas/artifisouls/list?title_no=796350">ArtifiSouls</a> tomorrow🗣️‼️'
+    - 'Congratulations! After refreshing the page NaN times, you''ve unlocked the <a href="https://github.com/RoboMico/robomico.cn/discussions/6">tips submission channel</a>!'
+    - 'Want to sneak a peek at all the tips? Try viewing the page source code (in any sense of the word).'
   link-bilibili: 'Bilibili'
   link-youtube: 'YouTube'
   link-bandcamp: 'Bandcamp'

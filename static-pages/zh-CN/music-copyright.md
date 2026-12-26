@@ -7,7 +7,7 @@ permalink: /zh-CN/music-copyright
 
 ## 总则
 
-未做特别说明时，我以 memset(0x3f) 名义在任何平台发布的音乐作品，以及由我本人原创的与之相关的作品，均使用[**知识共享许可协议-署名-4.0（CC BY 4.0）**](https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans)为用户提供授权。在[作品目录页面](/zh-CN/memset0x3f/discography)下载任何乐曲或相关资源文件，即视为您已阅读并同意该协议的全部内容。
+未做特别说明时，我以 memset(0x3f) 名义在任何平台发布的音乐作品，以及由我本人原创的与之相关的作品，均使用[**知识共享许可协议-署名-4.0（CC BY 4.0）**](https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans)为用户提供授权。在[作品目录页面](/zh-CN/memset0x3f#discography)下载任何乐曲或相关资源文件，即视为您已阅读并同意该协议的全部内容。
 
 <!--prettier-ignore-start-->
 

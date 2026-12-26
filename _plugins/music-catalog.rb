@@ -4,10 +4,11 @@ require 'date'
 
 module RoboMico
   # Reads project metadata from `_data/music/*.yml` and builds the discography
-  # pages (with pagination) and one page per music project for every locale.
+  # data for the music landing pages and one page per music project for every
+  # locale.
   module MusicCatalog
     DEFAULT_BACKGROUND = '/assets/img/banner-bg-default.png'
-    DISCOGRAPHY_PATH = '/memset0x3f/discography'
+    CATALOG_PATH = '/memset0x3f'
     DEFAULT_LOCALES = %w[en zh-CN].freeze
 
     module_function
@@ -118,12 +119,12 @@ module RoboMico
 
     def project_url(locale, id)
       prefix = locale == 'en' ? '' : "/#{locale}"
-      "#{prefix}#{DISCOGRAPHY_PATH}/#{id}/"
+      "#{prefix}#{CATALOG_PATH}/#{id}/"
     end
 
     def base_path(locale)
       prefix = locale == 'en' ? '' : "/#{locale}"
-      "#{prefix}#{DISCOGRAPHY_PATH}"
+      "#{prefix}#{CATALOG_PATH}"
     end
 
     def sort_projects(projects)
@@ -157,34 +158,6 @@ module RoboMico
       groups
     end
 
-    def pagination_items(base, current_page, total_pages)
-      numbers =
-        if total_pages <= 7
-          (1..total_pages).to_a
-        else
-          window_start = [current_page - 1, 2].max
-          window_end = [current_page + 1, total_pages - 1].min
-          items = [1]
-          items << :ellipsis if window_start > 2
-          items.concat((window_start..window_end).to_a)
-          items << :ellipsis if window_end < total_pages - 1
-          items << total_pages
-          items
-        end
-
-      numbers.map do |number|
-        if number == :ellipsis
-          { 'ellipsis' => true }
-        else
-          {
-            'num' => number,
-            'current' => number == current_page,
-            'url' => number == 1 ? base : "#{base}/page/#{number}/"
-          }
-        end
-      end
-    end
-
     class Generator < Jekyll::Generator
       safe true
       priority :normal
@@ -193,57 +166,32 @@ module RoboMico
         projects = RoboMico::MusicCatalog.build_projects(site)
         attach_project_pages(site, projects)
 
-        # Populate existing discography pages and create additional pages.
-        discography_pages = site.pages.select { |page| page.data['layout'] == 'discography' }
         per_page = ((site.config.dig('music', 'per_page') ||
           site.config.dig('pagination', 'per_page') || 5).to_i)
         per_page = 5 if per_page <= 0
 
-        discography_pages.each do |first_page|
-          locale = first_page.data['lang']
-          locale = detect_locale(first_page.url) if locale.nil? || locale.to_s.empty?
-          base = RoboMico::MusicCatalog.base_path(locale)
-          sorted = RoboMico::MusicCatalog.sort_projects(projects)
-          total = sorted.size
-          total_pages = [(total.to_f / per_page).ceil, 1].max
+        sorted = RoboMico::MusicCatalog.sort_projects(projects)
+        total = sorted.size
+        total_pages = [(total.to_f / per_page).ceil, 1].max
 
-          (1..total_pages).each do |page_number|
-            start = (page_number - 1) * per_page
-            page_projects = sorted.slice(start, per_page) || []
-            page_projects = page_projects.map do |project|
-              project.merge('url' => RoboMico::MusicCatalog.project_url(locale, project['id']))
-            end
+        site.pages.each do |page|
+          next unless page.data['layout'] == 'memset0x3f'
 
-            data = {
-              'projects' => page_projects,
-              'year_groups' => RoboMico::MusicCatalog.group_by_year(page_projects),
-              'current_page' => page_number,
-              'total_pages' => total_pages,
-              'per_page' => per_page,
-              'total_projects' => total,
-              'previous_page' => page_number > 1 ? page_number - 1 : nil,
-              'next_page' => page_number < total_pages ? page_number + 1 : nil,
-              'previous_page_url' => page_number > 1 ? (page_number - 1 == 1 ? base : "#{base}/page/#{page_number - 1}/") : nil,
-              'next_page_url' => page_number < total_pages ? "#{base}/page/#{page_number + 1}/" : nil,
-              'page_items' => RoboMico::MusicCatalog.pagination_items(base, page_number, total_pages),
-              'base_url' => base
-            }
-
-            if page_number == 1
-              first_page.data['discography'] = data
-              first_page.data['lang'] = locale if first_page.data['lang'].nil?
-            else
-              dir = "#{base}/page/#{page_number}".sub(%r{\A/}, '')
-              page = Jekyll::PageWithoutAFile.new(site, site.source, dir, 'index.html')
-              page.data['layout'] = 'discography'
-              page.data['lang'] = locale
-              page.data['title'] = first_page.data['title']
-              page.data['permalink'] = "#{base}/page/#{page_number}/"
-              page.data['discography'] = data
-              page.content = ''
-              site.pages << page
-            end
+          locale = page.data['lang']
+          locale = detect_locale(page.url) if locale.nil? || locale.to_s.empty?
+          projects_with_urls = sorted.map do |project|
+            project.merge('url' => RoboMico::MusicCatalog.project_url(locale, project['id']))
           end
+
+          page.data['discography'] = {
+            'projects' => projects_with_urls,
+            'year_groups' => RoboMico::MusicCatalog.group_by_year(projects_with_urls),
+            'current_page' => 1,
+            'total_pages' => total_pages,
+            'per_page' => per_page,
+            'total_projects' => total,
+            'base_url' => RoboMico::MusicCatalog.base_path(locale)
+          }
         end
       end
 
@@ -276,7 +224,7 @@ module RoboMico
       end
 
       def detect_locale(url)
-        match = url.to_s.match(%r{\A/([^/]+)/memset0x3f/discography})
+        match = url.to_s.match(%r{\A/([^/]+)/memset0x3f/?\z})
         return 'en' if match.nil?
 
         match[1] == 'en' ? 'en' : match[1]

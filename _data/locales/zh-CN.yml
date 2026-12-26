@@ -1,8 +1,31 @@
 # The layout text of site
 
-bio: "机器人控 / UP主 / Minecrafter / 音游人 / 软件开发 / 科技迷 / 中国人 🇨🇳"
+bio: "机器人控 / UP主 / Minecrafter / 音游人 / 软件开发 / 科技迷 / 中国人会飞"
+
 memset:
-  slogan: '音乐源自<font color="#4493fc">理性</font>。'
+  tips:
+    - '本页面的主题不是<a href="https://cppreference.cn/c/string/byte/memset">C标准库中的函数</a>。'
+    - '天地人间⚡完全放电'
+    - '三倍ICE CREAM！！！'
+    - '热知识：热知识（hot take）不是通过加热竹子得到的。'
+    - '<a href="https://gtnh.huijiwiki.com/wiki/%E6%98%9F%E9%97%A8">格雷</a><a href="/zh-CN/memset0x3f/stargate">星门</a><a href="https://www.bilibili.com/video/BV1yxreYEEQP?comment_on=1&comment_root_id=291965636992&share_tag=s_i#reply291965636992">，，</a>'
+    - '始于2013（我第一次学钢琴时）！'
+    - '为什么我喜欢起这么多网名？'
+    - '讲真的，蛋糕要怎么走路？'
+    - '<a href="https://www.bilibili.com/video/BV1JZ4y1K7G4/">山茶花</a>的花语是：My heart, my words, my thoughts, my voices, my love…'
+    - '你为了看到这句话刷新了多少次网页？'
+    - '[插入一条看起来像ARG线索的谜语]'
+    - '你有试过点击上面的logo吗？'
+    - '伟大开源精神！'
+    - '0x3f3f3f3f=1061109567'
+    - '哈哈🤣six seven~🤪👐'
+    - 'Taishi牛逼👍'
+    - '你刷新页面是为了欣赏上面的logo<a href="/memset-animation.html">动画</a>……对吧？'
+    - '全新音频可视化程序，100%使用Vibe Coding实现！（不开源）'
+    - '我其实应该把这个东西放在<a href="/zh-CN">主页</a>……'
+    - '明天有<a href="https://www.webtoons.com/en/canvas/artifisouls/list?title_no=796350">ArtifiSouls</a>🗣️‼️'
+    - '恭喜你在刷新了NaN次网页后解锁了<a href="https://github.com/RoboMico/robomico.cn/discussions/6">小提示投稿通道</a>！！'
+    - '想偷窥全部的小提示吗？试试查看网页源代码（各种意义上的）。'
   link-bilibili: 'B站合集'
   link-youtube: 'YouTube'
   link-bandcamp: 'Bandcamp'
