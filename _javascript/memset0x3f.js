@@ -3,6 +3,7 @@ const root = document.getElementById('memset0x3f-layout');
 if (root) {
   initRandomTip();
   initHeroVisibility();
+  initFancyBackground();
   initDiscographyPagination();
   initDiscographyScroll();
 }
@@ -39,6 +40,169 @@ function initRandomTip() {
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function initFancyBackground() {
+  const canvas = root.querySelector('.fancy-background');
+  if (!canvas) {
+    return;
+  }
+
+  const context = canvas.getContext('2d');
+  if (!context) {
+    return;
+  }
+
+  const MIN_SPAWN_INTERVAL_SEC = 3.6;
+  const MAX_SPAWN_INTERVAL_SEC = 4.8;
+  const MIN_WIDTH = 500;
+  const MAX_WIDTH = 2400;
+  const MIN_SPEED = 250;
+  const MAX_SPEED = 400;
+  const OPACITY = 0.05;
+  const TAN_30_DEGREES = Math.tan(Math.PI / 6);
+
+  const randomReal = (min, max) => min + Math.random() * (max - min);
+  const randomInt = (min, max) =>
+    min + Math.floor(Math.random() * (max - min + 1));
+
+  const parallelograms = [];
+  let screenWidth = window.innerWidth;
+  let screenHeight = window.innerHeight;
+  let timeUntilSpawnSec = 0;
+  let lastFrameTime = null;
+  let animationFrame = null;
+
+  const resize = () => {
+    screenWidth = window.innerWidth;
+    screenHeight = window.innerHeight;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(screenWidth * pixelRatio);
+    canvas.height = Math.round(screenHeight * pixelRatio);
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  };
+
+  const spawnParallelogram = () => {
+    const skew = Math.round(screenHeight * TAN_30_DEGREES);
+    const width = randomInt(MIN_WIDTH, MAX_WIDTH);
+    const direction = Math.random() < 0.5 ? -1 : 1;
+
+    parallelograms.push({
+      x:
+        direction > 0
+          ? -(width + skew)
+          : screenWidth,
+      width,
+      speed: randomReal(MIN_SPEED, MAX_SPEED),
+      direction
+    });
+  };
+
+  const update = (deltaSec) => {
+    const skew = Math.round(screenHeight * TAN_30_DEGREES);
+
+    for (let index = parallelograms.length - 1; index >= 0; index -= 1) {
+      const parallelogram = parallelograms[index];
+      parallelogram.x +=
+        parallelogram.speed * parallelogram.direction * deltaSec;
+
+      const leftScreen =
+        parallelogram.direction > 0
+          ? parallelogram.x >= screenWidth
+          : parallelogram.x + parallelogram.width + skew <= 0;
+
+      if (leftScreen) {
+        parallelograms.splice(index, 1);
+      }
+    }
+
+    timeUntilSpawnSec -= deltaSec;
+    while (timeUntilSpawnSec <= 0) {
+      spawnParallelogram();
+      timeUntilSpawnSec += randomReal(
+        MIN_SPAWN_INTERVAL_SEC,
+        MAX_SPAWN_INTERVAL_SEC
+      );
+    }
+  };
+
+  const draw = () => {
+    context.clearRect(0, 0, screenWidth, screenHeight);
+    context.fillStyle = `rgba(255, 255, 255, ${OPACITY})`;
+
+    const skew = Math.round(screenHeight * TAN_30_DEGREES);
+    parallelograms.forEach((parallelogram) => {
+      const left = Math.round(parallelogram.x);
+      const right = left + parallelogram.width;
+
+      context.beginPath();
+      context.moveTo(left + skew, 0);
+      context.lineTo(right + skew, 0);
+      context.lineTo(right, screenHeight);
+      context.lineTo(left, screenHeight);
+      context.closePath();
+      context.fill();
+    });
+  };
+
+  const frame = (time) => {
+    if (lastFrameTime === null) {
+      lastFrameTime = time;
+    }
+
+    const deltaSec = Math.min((time - lastFrameTime) / 1000, 0.1);
+    lastFrameTime = time;
+
+    if (deltaSec > 0) {
+      update(deltaSec);
+    }
+    draw();
+
+    animationFrame = window.requestAnimationFrame(frame);
+  };
+
+  const start = () => {
+    if (animationFrame !== null || prefersReducedMotion()) {
+      return;
+    }
+    resize();
+    lastFrameTime = null;
+    animationFrame = window.requestAnimationFrame(frame);
+  };
+
+  const stop = () => {
+    if (animationFrame !== null) {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
+    lastFrameTime = null;
+    parallelograms.length = 0;
+    timeUntilSpawnSec = 0;
+    context.clearRect(0, 0, screenWidth, screenHeight);
+  };
+
+  window.addEventListener('resize', resize);
+
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const handleMotionChange = () => {
+    if (motionQuery.matches) {
+      stop();
+    } else {
+      start();
+    }
+  };
+
+  if (typeof motionQuery.addEventListener === 'function') {
+    motionQuery.addEventListener('change', handleMotionChange);
+  } else if (typeof motionQuery.addListener === 'function') {
+    motionQuery.addListener(handleMotionChange);
+  }
+
+  if (prefersReducedMotion()) {
+    resize();
+  } else {
+    start();
+  }
 }
 
 function initHeroVisibility() {

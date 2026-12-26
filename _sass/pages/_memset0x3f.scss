@@ -54,7 +54,18 @@
     padding-top: calc(v.$topbar-height-mobile + 1rem);
   }
 
+  .fancy-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
   .logo-wrapper {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -111,6 +122,8 @@
   }
 
   p {
+    position: relative;
+    z-index: 1;
     margin: 1.5rem 0 1rem;
     font-size: 1.2rem;
     color: white;
@@ -121,6 +134,7 @@
 
   .button-group {
     position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
