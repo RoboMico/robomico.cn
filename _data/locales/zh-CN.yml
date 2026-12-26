@@ -32,6 +32,7 @@ memset:
   link-ncm: "网易云音乐"
   discography: '作品目录'
   copyright: '版权须知'
+  rss: 'RSS 订阅'
 
 music:
   release_date: '发布日期'

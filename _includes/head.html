@@ -53,6 +53,17 @@
     <meta name="fediverse:creator" content="{{ site.social.fediverse_handle }}">
   {% endif %}
 
+  {% if page.layout == 'memset0x3f' or page.layout == 'music-project' %}
+    {%- capture music_rss_url -%}
+      {% include get-music-rss-feed.html lang=lang %}
+    {%- endcapture -%}
+    <link
+      rel="alternate"
+      type="application/atom+xml"
+      title="{{ page.title | xml_escape }}"
+      href="{{ music_rss_url | strip | absolute_url }}">
+  {% endif %}
+
   <title>
     {%- unless page.layout == 'home' -%}
       {%- capture title -%}

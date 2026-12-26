@@ -32,6 +32,7 @@ memset:
   link-ncm: "Netease Cloud Music"
   discography: 'Discography'
   copyright: 'Copyright Notice'
+  rss: 'RSS Feed'
 
 music:
   release_date: 'Release Date'

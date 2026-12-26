@@ -70,7 +70,7 @@ no-banner: true
   <p data-tip data-tips="{{ site.data.locales[lang].memset.tips | jsonify | escape }}"></p>
 
   <div class="button-group">
-    <div class="button-subgroup">
+    <div class="button-subgroup button-subgroup-primary">
       <div class="fake-button button-discography">
         <a href="#discography" data-scroll-to-discography>
           <i class="fa-solid fa-list-ul"></i>
@@ -81,6 +81,19 @@ no-banner: true
         <a href="{% include get-url-in-lang.html lang=lang url='/music-copyright' %}">
           <i class="fa-solid fa-copyright"></i>
           <span class="button-label">{{ site.data.locales[lang].memset.copyright }}</span>
+        </a>
+      </div>
+      {%- capture music_rss_url -%}
+        {% include get-music-rss-feed.html lang=lang %}
+      {%- endcapture -%}
+      <div class="fake-button button-rss">
+        <a
+          href="{{ music_rss_url | strip | relative_url }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          type="application/atom+xml">
+          <i class="fa-solid fa-rss"></i>
+          <span class="button-label">{{ site.data.locales[lang].memset.rss }}</span>
         </a>
       </div>
     </div>

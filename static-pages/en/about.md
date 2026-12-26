@@ -32,4 +32,4 @@ permalink: /about
 
 ## Contacts
 
-Social links & my email are in the Links menu or at the bottom of the sidebar. Commercial requests and commissions are currently closed.
+Social links & my email are in the Links menu or at the bottom of the sidebar.
