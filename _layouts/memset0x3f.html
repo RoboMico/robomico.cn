@@ -76,12 +76,18 @@ no-banner: true
         <a href="#discography" data-scroll-to-discography>
           <i class="fa-solid fa-list-ul"></i>
           <span class="button-label">{{ site.data.locales[lang].memset.discography }}</span>
+          <svg class="button-arrow" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2.5 8h10M8.5 4l4 4-4 4" />
+          </svg>
         </a>
       </div>
       <div class="fake-button button-copyright">
         <a href="{% include get-url-in-lang.html lang=lang url='/music-copyright' %}">
           <i class="fa-solid fa-copyright"></i>
           <span class="button-label">{{ site.data.locales[lang].memset.copyright }}</span>
+          <svg class="button-arrow" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2.5 8h10M8.5 4l4 4-4 4" />
+          </svg>
         </a>
       </div>
       {%- capture music_rss_url -%}
@@ -95,6 +101,9 @@ no-banner: true
           type="application/atom+xml">
           <i class="fa-solid fa-rss"></i>
           <span class="button-label">{{ site.data.locales[lang].memset.rss }}</span>
+          <svg class="button-arrow" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 12 12 4M5.5 4H12v6.5" />
+          </svg>
         </a>
       </div>
     </div>
@@ -109,6 +118,9 @@ no-banner: true
           rel="noopener noreferrer">
           <i class="fa-brands fa-bilibili"></i>
           <span class="button-label">{{ site.data.locales[lang].memset['link-bilibili'] }}</span>
+          <svg class="button-arrow" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 12 12 4M5.5 4H12v6.5" />
+          </svg>
         </a>
       </div>
       <div class="fake-button button-yt">
@@ -118,6 +130,9 @@ no-banner: true
           rel="noopener noreferrer">
           <i class="fa-brands fa-youtube"></i>
           <span class="button-label">{{ site.data.locales[lang].memset['link-youtube'] }}</span>
+          <svg class="button-arrow" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 12 12 4M5.5 4H12v6.5" />
+          </svg>
         </a>
       </div>
       <div class="fake-button button-bc">
@@ -127,6 +142,9 @@ no-banner: true
           rel="noopener noreferrer">
           <i class="fa-brands fa-bandcamp"></i>
           <span class="button-label">{{ site.data.locales[lang].memset['link-bandcamp'] }}</span>
+          <svg class="button-arrow" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 12 12 4M5.5 4H12v6.5" />
+          </svg>
         </a>
       </div>
       <div class="fake-button button-ncm">
@@ -136,6 +154,9 @@ no-banner: true
           rel="noopener noreferrer">
           <i class="fa-solid fa-compact-disc"></i>
           <span class="button-label">{{ site.data.locales[lang].memset['link-ncm'] }}</span>
+          <svg class="button-arrow" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 12 12 4M5.5 4H12v6.5" />
+          </svg>
         </a>
       </div>
     </div>

@@ -212,6 +212,7 @@ function initHeroVisibility() {
   }
 
   const topbar = document.getElementById('topbar-wrapper');
+  const mobileTopbarQuery = window.matchMedia('(max-width: 849px)');
   let ticking = false;
 
   const update = () => {
@@ -220,13 +221,17 @@ function initHeroVisibility() {
     root.classList.toggle('is-discography-visible', isVisible);
 
     if (topbar) {
-      const topbarHeight = topbar.offsetHeight;
-      const offset = Math.min(
-        Math.max(topbarHeight - rect.top, 0),
-        topbarHeight
-      );
-      topbar.style.transform =
-        offset > 0 ? `translate3d(0, -${offset}px, 0)` : '';
+      if (mobileTopbarQuery.matches) {
+        topbar.style.transform = '';
+      } else {
+        const topbarHeight = topbar.offsetHeight;
+        const offset = Math.min(
+          Math.max(topbarHeight - rect.top, 0),
+          topbarHeight
+        );
+        topbar.style.transform =
+          offset > 0 ? `translate3d(0, -${offset}px, 0)` : '';
+      }
     }
 
     ticking = false;

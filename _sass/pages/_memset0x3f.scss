@@ -169,9 +169,13 @@
       }
 
       @include bp.lt(bp.get(sm)) {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 0.625rem;
         max-width: 420px;
+
+        &.button-subgroup-primary {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
     }
   }
@@ -220,19 +224,19 @@
       text-align: left;
       text-decoration: none;
 
-      &::after {
-        content: '→';
+      .button-arrow {
         flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
         color: rgb(255 255 255 / 32%);
-        font-size: 1rem;
-        line-height: 1;
+        fill: none;
+        stroke: currentcolor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
         transition:
           color 0.22s ease,
           transform 0.22s ease;
-      }
-
-      &[target='_blank']::after {
-        content: '↗';
       }
 
       &:focus-visible {
@@ -276,12 +280,12 @@
       a {
         color: rgb(var(--accent));
 
-        &::after {
+        .button-arrow {
           color: rgb(var(--accent));
           transform: translateX(3px);
         }
 
-        &[target='_blank']::after {
+        &[target='_blank'] .button-arrow {
           transform: translate(2px, -2px);
         }
       }
@@ -326,18 +330,84 @@
     }
   }
 
-  @include bp.lt(360px) {
+  @include bp.lt(bp.get(sm)) {
+    padding: calc(v.$topbar-height-mobile + 0.75rem) 1rem 0.75rem;
+
+    .logo-wrapper {
+      width: 85%;
+      margin-bottom: 1.5rem;
+
+      .logo-link,
+      svg {
+        width: 100%;
+      }
+    }
+
+    p {
+      margin: 0.5rem 0 0.75rem;
+      font-size: 1.05rem;
+      line-height: 1.4;
+    }
+
+    .button-group {
+      gap: 0.625rem;
+      margin-top: 0.625rem;
+    }
+
+    .button-divider {
+      max-width: 420px;
+      margin: 0.125rem 0;
+    }
+
     .fake-button {
       a {
         gap: 0.55rem;
-        padding: 0.65rem 0.7rem;
-        font-size: 0.88rem;
+        padding: 0.6rem 0.75rem;
       }
 
       i {
-        width: 1.85rem;
-        height: 1.85rem;
-        font-size: 0.88rem;
+        width: 1.9rem;
+        height: 1.9rem;
+        font-size: 0.92rem;
+      }
+    }
+
+    .button-subgroup:not(.button-subgroup-primary) {
+      .fake-button {
+        a {
+          gap: 0.4rem;
+          padding: 0.55rem 0.5rem;
+          font-size: 0.82rem;
+        }
+
+        i {
+          width: 1.8rem;
+          height: 1.8rem;
+          font-size: 0.85rem;
+        }
+      }
+
+      .button-label {
+        overflow: visible;
+        line-height: 1.15;
+        text-overflow: clip;
+        white-space: normal;
+      }
+    }
+  }
+
+  @include bp.lt(360px) {
+    .fake-button {
+      a {
+        gap: 0.5rem;
+        padding: 0.58rem 0.65rem;
+        font-size: 0.86rem;
+      }
+
+      i {
+        width: 1.8rem;
+        height: 1.8rem;
+        font-size: 0.86rem;
       }
     }
   }
@@ -406,7 +476,7 @@ body:has(#memset0x3f-layout) {
     transition: none;
 
     i,
-    a::after {
+    .button-arrow {
       transition: none;
     }
 
