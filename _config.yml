@@ -210,6 +210,11 @@ defaults:
       # to update the code of all other post links in this project.
       permalink: /posts/:title/
   - scope:
+      path: "music-projects"
+      type: pages
+    values:
+      comments: true # Enable comments in music project pages.
+  - scope:
       path: _drafts
     values:
       comments: false
