@@ -1,5 +1,5 @@
 ---
-title: 33 分钟带你速通C语言
+title: 33 分钟带你速通C语言（上篇）
 description: 不信请看阅读时长
 date: 2025-09-24 10:16:16 +0800
 categories: [教程]
@@ -1037,7 +1037,7 @@ int main()
 - [**菜鸟教程 - C 语言篇**](https://www.runoob.com/cprogramming/c-tutorial.html) - 通俗易懂、深入浅出、章节式的系统 C 语言教程。比我写得好多了。
 - [**洛谷 - “入门与面试”题库**](https://www.luogu.com.cn/problem/list?type=B&page=1) - 一些适合新手熟悉语言特性的练习题。
 - [**必应国内版**](https://cn.bing.com/) - 有啥不懂记得多找搜索引擎。比百度好用得多得多。
-- AI？建议初学者**慎用 AI 聊天机器人**，因为 AI 写的程序通常不易于理解、修改。
+- AI？建议初学者多多利用 LLM 聊天解决学习过程中的问题，但不建议依赖 AI 完成过多的代码编写工作。亲手写一遍才能达到练习的效果。
 
 ## 致谢
 
