@@ -1,7 +1,13 @@
-import { back2top, loadTooltip, modeWatcher } from '../components';
+import {
+  back2top,
+  initSpoiler,
+  loadTooltip,
+  modeWatcher
+} from '../components';
 
 export function basic() {
   modeWatcher();
   back2top();
   loadTooltip();
+  initSpoiler();
 }

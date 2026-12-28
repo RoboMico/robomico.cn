@@ -84,7 +84,8 @@ music:
     close: '关闭'
 # ----- Commons label -----
 
-spoiler-summary: "点击展开"
+details-summary: "点击展开"
+spoiler-mask: "点击显示"
 
 buttons:
   view-source: "查看本页面源代码"

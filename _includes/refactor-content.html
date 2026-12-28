@@ -289,9 +289,20 @@
 <!-- Handle collapsible sections -->
 {% if _content contains collapse_head %}
   {% capture _details_begin_tag %}
-    <details> <summary> {{ site.data.locales[include.lang].spoiler-summary }} </summary>
+    <details> <summary> {{ site.data.locales[include.lang].details-summary }} </summary>
   {% endcapture %}
   {% assign _content = _content | replace: collapse_head, _details_begin_tag | replace: collapse_tail, "</details>" %}
+{% endif %}
+
+{% assign spoiler_head = "<!-- spoiler-start -->" %}
+{% assign spoiler_tail = "<!-- spoiler-end -->" %}
+
+<!-- Handle spoiler masks -->
+{% if _content contains spoiler_head %}
+  {% capture _spoiler_begin_tag %}
+    <div class="spoiler" role="button" tabindex="0" aria-label="{{ site.data.locales[include.lang].spoiler-mask }}" aria-expanded="false">
+  {% endcapture %}
+  {% assign _content = _content | replace: spoiler_head, _spoiler_begin_tag | replace: spoiler_tail, "</div>" %}
 {% endif %}
 
 <!-- return -->

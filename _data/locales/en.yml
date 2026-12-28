@@ -84,7 +84,8 @@ music:
     close: 'Close'
 # ----- Commons label -----
 
-spoiler-summary: "Click to Unfold"
+details-summary: "Click to Unfold"
+spoiler-mask: "Click to reveal"
 
 buttons:
   view-source: "View the Source Code of This Page"
