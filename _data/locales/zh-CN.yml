@@ -26,6 +26,8 @@ memset:
     - '明天有<a href="https://www.webtoons.com/en/canvas/artifisouls/list?title_no=796350">ArtifiSouls</a>🗣️‼️'
     - '恭喜你在刷新了NaN次网页后解锁了<a href="https://github.com/RoboMico/robomico.cn/discussions/6">小提示投稿通道</a>！！'
     - '想偷窥全部的小提示吗？试试查看网页源代码（各种意义上的）。'
+    - '正在很努力地避免把作品介绍写成实验报告'
+    - 'REAPER是世界上少数几个能在Linux上原生运行的DAW之一。'
   link-bilibili: 'B站合集'
   link-youtube: 'YouTube'
   link-bandcamp: 'Bandcamp'
@@ -82,7 +84,8 @@ music:
     close: '关闭'
 # ----- Commons label -----
 
-spoiler-summary: "点击展开"
+details-summary: "点击展开"
+spoiler-mask: "点击显示"
 
 buttons:
   view-source: "查看本页面源代码"

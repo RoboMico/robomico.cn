@@ -1,0 +1,36 @@
+.spoiler {
+  position: relative;
+  display: flow-root;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: #000000;
+    transition: opacity 0.2s ease;
+  }
+
+  &:not(.is-revealed) > * {
+    visibility: hidden;
+  }
+
+  &.is-revealed {
+    cursor: auto;
+    -webkit-user-select: auto;
+    user-select: auto;
+
+    &::before {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: 2px;
+  }
+}
